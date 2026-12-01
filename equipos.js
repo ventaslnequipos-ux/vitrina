@@ -100,6 +100,10 @@ const EQUIPOS = [
     specs: [["Tipo", "Doble cabina"], ["Estado", "Por confirmar"]] },
   { lote: "50", img: "img/l50-7b683548.jpg", tipo: "Vehículos", cat: "Camioneta doble cabina", nombre: "Nissan Navara", anio: 2012, uso: "Km por confirmar", precio: 60000000,
     specs: [["Tipo", "Doble cabina"], ["Estado", "Disponible"]] },
+  { lote: "53", img: "img/l53-446e5cb4.jpg", tipo: "Bulldozers", cat: "Bulldozer sobre orugas", nombre: "John Deere 650J LGP", anio: 2022, uso: "7.000 h", precio: 490000000,
+    specs: [["Configuración", "LGP (zapatas anchas)"], ["Cabina", "Cerrada con estructura de protección"], ["Ripper trasero", "Sí"]] },
+  { lote: "54", img: "img/l54-a3c92aa8.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "SANY SY135C", anio: 2024, uso: "5.000 h", precio: 350000000,
+    specs: [["Cabina", "Cerrada"]] },
 ];
 // Fecha de ingreso al catálogo: la etiqueta "Nuevo ingreso" se muestra 15 días y luego se quita sola.
 const INGRESOS = {
@@ -137,6 +141,8 @@ const INGRESOS = {
   "JAC JHR": "2026-11-05",
   "Nissan Frontier": "2026-11-05",
   "Nissan Navara": "2026-11-05",
+  "John Deere 650J LGP": "2026-11-30",
+  "SANY SY135C": "2026-11-30",
 };
 // Equipos vendidos: nombre del equipo y fecha de venta. Siguen en el catálogo con el sello "Equipo vendido", al final de la lista,
 // sin precio y fuera de destacados, cinta y "Nuevo ingreso". Se marcan desde el control privado (estado "Vendido").
