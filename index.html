@@ -274,7 +274,7 @@ a { color: var(--ama); }
   main.wrap > .patio { display: contents; }
   .patio aside { order: 1; padding-top: 18px; flex: none; }
   .patio .lotes { flex: none; }
-  main.wrap > .destacado { order: 2; padding-block: 18px 4px; }
+  .lotes > .destacado { padding-block: 4px 0; }
   .patio .lotes { order: 3; padding-block: 20px 48px; scroll-margin-top: 12px; }
   main.wrap > .faq { order: 4; }
   .filtros { gap: 6px; }
@@ -600,6 +600,25 @@ body.modo-aliado #barra-consulta, body.modo-cliente #barra-consulta, body.modo-a
 .yy-lista .est { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ama); border: 1px solid var(--ama); padding: 3px 8px; }
 .yy-lista .est.alerta { color: #F08A7E; border-color: #F08A7E; }
 @media (max-width: 760px) { .yy-franja h2 { font-size: 20px; } .yy-franja .acc { width: 100%; } .yy-franja .acc .boton { flex: 1 1 140px; justify-content: center; } }
+
+/* 2 dic 2026: destacados más compactos y dentro de la columna de lotes, para que los filtros suban y queden a la vista */
+.lotes > .destacado { padding-block: 0; }
+.destacado .rotulito { margin-bottom: 10px; }
+.destacado .lote.grande .ficha { display: none; }
+.destacado .mando { margin-top: 8px; }
+.destacado .mando button.flecha { width: 38px; height: 38px; font-size: 20px; }
+@media (min-width: 900px) {
+  .destacado .lote.grande .foto { min-height: 0; height: 260px; }
+  .destacado .combo .fotos { min-height: 230px; height: auto; }
+  .destacado .combo .cifras { margin-top: 0; }
+  .destacado .botones .boton { min-height: 40px; padding: 6px 14px; font-size: 16px; }
+  .destacado .lote.grande .info { gap: 10px; }
+  .destacado .combo .datos { padding: 14px 18px 16px; gap: 6px; }
+  .destacado .combo h3 { font-size: clamp(18px, 1.8vw, 22px); }
+  .destacado .combo .precio-combo { font-size: clamp(24px, 2.4vw, 30px); }
+  .destacado .lote.grande h2 { font-size: clamp(20px, 2vw, 26px); }
+}
+@media (max-width: 760px) { .destacado .combo .fotos { aspect-ratio: 2 / 1; } .destacado .lote.grande .foto { aspect-ratio: 2 / 1; } }
 </style>
 </head>
 <body>
@@ -655,18 +674,6 @@ body.modo-aliado #barra-consulta, body.modo-cliente #barra-consulta, body.modo-a
 </section>
 
 <main class="wrap">
-  <section class="destacado" aria-label="Lotes destacados de la semana">
-    <div class="rotulito"><span>Lotes destacados · <span id="semana"></span></span></div>
-    <div class="carrusel" id="carrusel">
-      <div id="slides" aria-live="polite"></div>
-      <div class="mando">
-        <button type="button" class="flecha" id="prev" aria-label="Lote destacado anterior">‹</button>
-        <div class="puntos" id="puntos"></div>
-        <button type="button" class="flecha" id="next" aria-label="Siguiente lote destacado">›</button>
-        <div class="tiempo" aria-hidden="true"><i id="barra"></i></div>
-      </div>
-    </div>
-  </section>
   <div class="patio">
     <aside class="panel-f" id="panel-f" aria-label="Filtros del patio">
       <div class="pf-cab"><h2>Encuentra tu máquina</h2><p id="pf-conteo" aria-live="polite"></p></div>
@@ -698,6 +705,18 @@ body.modo-aliado #barra-consulta, body.modo-cliente #barra-consulta, body.modo-a
       <div class="pf-pie"><span class="pf-activos" id="pf-activos"></span><button type="button" class="pf-limpiar" id="pf-limpiar">Limpiar filtros</button></div>
     </aside>
     <div class="lotes">
+      <section class="destacado" aria-label="Lotes destacados de la semana">
+      <div class="rotulito"><span>Lotes destacados · <span id="semana"></span></span></div>
+      <div class="carrusel" id="carrusel">
+        <div id="slides" aria-live="polite"></div>
+        <div class="mando">
+          <button type="button" class="flecha" id="prev" aria-label="Lote destacado anterior">‹</button>
+          <div class="puntos" id="puntos"></div>
+          <button type="button" class="flecha" id="next" aria-label="Siguiente lote destacado">›</button>
+          <div class="tiempo" aria-hidden="true"><i id="barra"></i></div>
+        </div>
+      </div>
+  </section>
       <div class="barra-vista">
         <div><div class="vistas-tit" id="vistas-tit">¿Cómo quieres recorrer el patio?</div><div class="conteo" id="conteo" aria-live="polite"></div></div>
         <div class="vistas" id="vistas" role="group" aria-labelledby="vistas-tit">
