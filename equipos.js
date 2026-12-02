@@ -104,6 +104,8 @@ const EQUIPOS = [
     specs: [["Configuración", "LGP (zapatas anchas)"], ["Cabina", "Cerrada con estructura de protección"], ["Ripper trasero", "Sí"]] },
   { lote: "54", img: "img/l54-a3c92aa8.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "SANY SY135C", anio: 2024, uso: "5.000 h", precio: 350000000,
     specs: [["Cabina", "Cerrada"]] },
+  { lote: "55", img: "img/l55-635eb83b.jpg", tipo: "Minicargadores", cat: "Minicargador", nombre: "Caterpillar 236D", anio: 2018, uso: "8.000 h", precio: 120000000,
+    specs: [["Estado", "100 % operativo"], ["Mantenimientos", "Al día"], ["Hoja de vida", "Al día"], ["Rodaje", "Llantas"]] },
 ];
 // Fecha de ingreso al catálogo: la etiqueta "Nuevo ingreso" se muestra 15 días y luego se quita sola.
 const INGRESOS = {
@@ -143,6 +145,7 @@ const INGRESOS = {
   "Nissan Navara": "2026-11-05",
   "John Deere 650J LGP": "2026-11-30",
   "SANY SY135C": "2026-11-30",
+  "Caterpillar 236D": "2026-12-02",
 };
 // Equipos vendidos: nombre del equipo y fecha de venta. Siguen en el catálogo con el sello "Equipo vendido", al final de la lista,
 // sin precio y fuera de destacados, cinta y "Nuevo ingreso". Se marcan desde el control privado (estado "Vendido").
