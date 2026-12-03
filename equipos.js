@@ -154,6 +154,8 @@ const INGRESOS = {
 // sin precio y fuera de destacados, cinta y "Nuevo ingreso". Se marcan desde el control privado (estado "Vendido").
 const VENDIDOS = {
   "Ford Piragua": "2026-11-26",
+  "Stone PD-54 (3 t)": "2026-12-03",
+  "Bobcat 853": "2026-12-03",
 };
 // Precio anterior de los equipos que bajaron de precio (se muestra tachado 30 días). Lo calcula publicar.py.
 const PRECIO_ANTES = {"03": {"antes": 250000000, "desde": "2026-11-06"}, "09": {"antes": 60000000, "desde": "2026-11-06"}, "11": {"antes": 90000000, "desde": "2026-11-06"}, "31": {"antes": 95000000, "desde": "2026-11-16"}, "39": {"antes": 85000000, "desde": "2026-11-13"}};
