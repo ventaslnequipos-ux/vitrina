@@ -688,10 +688,10 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
   .directo.con-video h2 { font-size: clamp(30px, 3.2vw, 44px); }
   .directo.con-video p { font-size: 19px; }
   .directo.con-video > .vfondo, .directo.con-video > .vfondo.listo { opacity: .42; object-position: 50% 50%; }
-  footer.con-video { min-height: clamp(500px, 48vw, 760px); display: flex; flex-direction: column; justify-content: flex-end; }
+  footer.con-video { min-height: clamp(500px, 48vw, 760px); display: flex; flex-direction: column; justify-content: flex-start; padding-top: 56px; }
   .directo.con-video::after, footer.con-video::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .directo.con-video::after { background: linear-gradient(90deg, rgba(10,9,7,.78) 0%, rgba(10,9,7,.45) 45%, rgba(10,9,7,.55) 100%); }
-  footer.con-video::after { background: linear-gradient(180deg, rgba(10,9,7,.1) 0%, rgba(10,9,7,.35) 45%, rgba(10,9,7,.85) 100%); }
+  footer.con-video::after { background: linear-gradient(180deg, rgba(10,9,7,.88) 0%, rgba(10,9,7,.55) 38%, rgba(10,9,7,.12) 75%, rgba(10,9,7,.3) 100%); }
   footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .4; object-position: 50% 35%; filter: grayscale(.15) brightness(.95); }
 }
 
@@ -711,6 +711,11 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
   .tramo .directo.con-video::after { display: none; }
   .tramo .directo.con-video .wrap { padding-block: 40px; }
 }
+
+.pie-ubic { display: flex; gap: 8px; align-items: flex-start; color: var(--plata); }
+.pie-ubic svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--ama); }
+.pie-ubic b { color: #fff; font-weight: 600; }
+.pie-ubic a { color: inherit; text-decoration: underline; text-decoration-color: rgba(210,155,50,.6); text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -937,6 +942,7 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
     </div>
     <div>
       <div class="pie-contacto"><a href="https://wa.me/573017959540?text=Hola%20Nestor%2C%20vi%20el%20cat%C3%A1logo%20de%20Yellow%20Yard%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" style="color: var(--ama)">WhatsApp 301 795 9540</a> · Nestor Sierra</div>
+      <p class="pie-ubic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg><span>Estamos ubicados en <b>Barranquilla, Atlántico</b><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Carretera%20La%20Cordialidad%20km%201%20v%C3%ADa%20Galapa%20Atl%C3%A1ntico" target="_blank" rel="noopener">Carretera La Cordialidad, km 1, vía a Galapa</a></span></p>
       <p>Precios en pesos colombianos, sujetos a disponibilidad y a cambio sin previo aviso. Datos técnicos de referencia.</p>
       <p><a class="pie-aliados" href="?aliado=1" rel="nofollow">Aliados</a></p>
     </div>
