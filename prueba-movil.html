@@ -632,7 +632,6 @@ body.modo-aliado #barra-consulta, body.modo-cliente #barra-consulta, body.modo-a
 .faq.con-video { padding-inline: 0; } .faq.con-video > .vfondo { -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); }
 footer.con-video > .vfondo.listo { opacity: .12; }
 @media (prefers-reduced-motion: reduce) { .vfondo { display: none; } }
-.ubic #ubic-n:not(:empty)::before { content: " · "; }
 .hierba .hilo.corto { flex: 0 0 18px; }
 .lema-sutil { flex: none; margin: 0 10px -3px; font-family: var(--texto); font-style: italic; font-weight: 500; font-size: 14px; line-height: 1; color: var(--plata); letter-spacing: .01em; white-space: nowrap; }
 .lema-sutil b { font-weight: 600; color: var(--ama); }
@@ -671,7 +670,7 @@ footer.con-video > .vfondo.listo { opacity: .12; }
 
 
 <header class="rotulo">
-  <div class="fondo" aria-hidden="true"></div><video class="vfondo heroe" data-src="video/patio-dron.mp4" poster="video/patio-dron.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="velo" aria-hidden="true"></div><div class="polvo" aria-hidden="true"></div>
+  <div class="fondo" aria-hidden="true"></div><video class="vfondo heroe" data-src="video/patio-puerto-540.mp4" data-hd="video/patio-puerto-1080.mp4" poster="video/patio-puerto.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="velo" aria-hidden="true"></div><div class="polvo" aria-hidden="true"></div>
   <div class="wrap">
     <div class="escena">
       <img class="placa" src="logo.svg" alt="Logo Yellow Yard by Nestor Sierra">
@@ -679,8 +678,8 @@ footer.con-video > .vfondo.listo { opacity: .12; }
     <div style="min-width: 0">
       <h1 class="marca">Yellow <em>Yard</em></h1>
       <div class="by">by Nestor Sierra</div>
-      <p class="lema">Maquinaria usada que puedes <b>ver y probar</b> en Barranquilla.</p>
-      <div class="ubic">Marketplace de maquinaria usada<span id="ubic-n"></span></div>
+      <p class="lema">Maquinaria pesada que puedes <b>ver y probar</b>.</p>
+      <div class="ubic"><span id="ubic-n">Patio grande</span> · Máquinas fuertes · Precios que compiten</div>
     </div>
     <svg class="sello" viewBox="0 0 160 160" role="img" aria-label="Sello: equipos verificados en patio, Barranquilla">
       <defs><path id="giro" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs>
@@ -705,7 +704,7 @@ footer.con-video > .vfondo.listo { opacity: .12; }
   </div>
 </section>
 
-<section class="directo con-video" aria-label="Compra directa"><video class="vfondo" data-src="video/patio-excavadora.mp4" poster="video/patio-excavadora.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+<section class="directo con-video" aria-label="Compra directa"><video class="vfondo" data-src="video/patio-motoniveladora.mp4" poster="video/patio-motoniveladora.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="wrap">
     <div class="titular">
       <h2>Compra directa, <b>sin cadenas de intermediarios</b>.</h2>
@@ -880,7 +879,7 @@ footer.con-video > .vfondo.listo { opacity: .12; }
   <div class="cuerpo" id="yy-mis-cuerpo"></div>
 </dialog>
 
-<footer class="con-video"><video class="vfondo" data-src="video/patio-excavadora.mp4" poster="video/patio-excavadora.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+<footer class="con-video"><video class="vfondo" data-src="video/patio-zanja.mp4" poster="video/patio-zanja.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="wrap">
     <div>
       <div class="firma">Yellow <em>Yard</em></div>
@@ -1898,7 +1897,7 @@ function prepararHistoria(e) {
   const ahorro = navigator.connection && navigator.connection.saveData;
   if (ahorro || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const vids = [...document.querySelectorAll("video.vfondo")];
-  const cargar = v => { if (!v.src) { v.src = v.dataset.src; v.addEventListener("playing", () => v.classList.add("listo"), { once: true }); } v.play().catch(() => {}); };
+  const cargar = v => { if (!v.src) { v.src = (v.dataset.hd && innerWidth >= 900) ? v.dataset.hd : v.dataset.src; v.addEventListener("playing", () => v.classList.add("listo"), { once: true }); } v.play().catch(() => {}); };
   if (!("IntersectionObserver" in window)) { vids.forEach(cargar); return; }
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? cargar(e.target) : e.target.pause()), { rootMargin: "150px 0px" });
   vids.forEach(v => io.observe(v));
