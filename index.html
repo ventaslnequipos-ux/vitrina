@@ -694,11 +694,26 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
   footer.con-video::after { background: linear-gradient(180deg, rgba(10,9,7,.1) 0%, rgba(10,9,7,.35) 45%, rgba(10,9,7,.85) 100%); }
   footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .4; object-position: 50% 35%; filter: grayscale(.15) brightness(.95); }
 }
+
+/* 16 dic 2026 (noche): en computador, un solo video (dron) de fondo para la portada y «Compra directa»; el puerto pasa a «Preguntas frecuentes» */
+.tramo-v { display: none; }
+@media (min-width: 900px) {
+  .tramo { position: relative; isolation: isolate; overflow: hidden; background: var(--negro); }
+  .tramo > .tramo-v { display: block; z-index: -1; filter: brightness(.62) contrast(1.05); }
+  .tramo > .tramo-v, .tramo > .tramo-v.listo { opacity: 1; }
+  .tramo .rotulo .fondo, .tramo .rotulo .vfondo.heroe, .tramo .directo > .vfondo { display: none; }
+  .tramo .rotulo, .tramo .hierba { background: transparent; }
+  .tramo .contacto { background: rgba(20,18,14,.72); }
+  .tramo .directo, .tramo .directo.con-video { background: linear-gradient(90deg, rgba(10,9,7,.8), rgba(10,9,7,.45) 60%, rgba(10,9,7,.25)); min-height: 0; }
+  .tramo .directo.con-video::after { display: none; }
+  .tramo .directo.con-video .wrap { padding-block: 40px; }
+}
 </style>
 </head>
 <body>
 
 
+<div class="tramo"><video class="vfondo tramo-v" data-src="video/patio-dron-720.mp4" data-solo-pc="1" poster="video/patio-dron.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
 <header class="rotulo">
   <div class="fondo" aria-hidden="true"></div><video class="vfondo heroe" data-src="video/patio-puerto-540.mp4" data-hd="video/patio-puerto-1080.mp4" poster="video/patio-puerto.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="velo" aria-hidden="true"></div><div class="polvo" aria-hidden="true"></div>
   <div class="wrap">
@@ -747,6 +762,7 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
     </ul>
   </div>
 </section>
+</div>
 
 <main class="wrap">
   <div class="patio">
@@ -804,7 +820,7 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
       <div id="lista" style="display: flex; flex-direction: column; gap: 22px"></div>
     </div>
   </div>
-  <section class="faq con-video" id="preguntas" aria-labelledby="faq-titulo"><video class="vfondo" data-src="video/patio-motoniveladora.mp4" poster="video/patio-motoniveladora.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <section class="faq con-video" id="preguntas" aria-labelledby="faq-titulo"><video class="vfondo" data-pc="video/patio-puerto-1080.mp4" data-pc-poster="video/patio-puerto.jpg" data-src="video/patio-motoniveladora.mp4" poster="video/patio-motoniveladora.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <h2 id="faq-titulo">Preguntas frecuentes</h2>
     <p>Si tu duda no está aquí, tócala y te respondo directo por WhatsApp.</p>
     <details>
@@ -1926,7 +1942,9 @@ function prepararHistoria(e) {
   } catch (e) {}
   const ahorro = navigator.connection && navigator.connection.saveData;
   if (ahorro || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const vids = [...document.querySelectorAll("video.vfondo")];
+  const pc = innerWidth >= 900;
+  document.querySelectorAll("video.vfondo[data-pc]").forEach(v => { if (pc) { v.dataset.src = v.dataset.pc; v.poster = v.dataset.pcPoster; } });
+  const vids = [...document.querySelectorAll("video.vfondo")].filter(v => pc ? !v.classList.contains("heroe") && !v.closest(".directo") : !v.dataset.soloPc);
   const cargar = v => { if (!v.src) { v.src = (v.dataset.hd && innerWidth >= 900) ? v.dataset.hd : v.dataset.src; v.addEventListener("playing", () => v.classList.add("listo"), { once: true }); } v.play().catch(() => {}); };
   if (!("IntersectionObserver" in window)) { vids.forEach(cargar); return; }
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? cargar(e.target) : e.target.pause()), { rootMargin: "150px 0px" });
