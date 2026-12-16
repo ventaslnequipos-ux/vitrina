@@ -663,6 +663,23 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 .lotes > .combos:empty { display: none; }
 @media (max-width: 760px) { .solo-pc { display: none; } .contacto .acciones .boton { white-space: nowrap; } .barra-vista { margin-bottom: -6px; } }
 @media (max-width: 380px) { .lema-sutil { font-size: 11px; } .hierba svg { width: 16px; } .contacto .acciones .boton { font-size: 14px; padding-inline: 8px; } }
+
+/* 16 dic 2026: logo en la columna de filtros con destello metálico y chispas */
+.panel-f::before { content: ""; border: 0; border-radius: 0; font-size: 0; background: url(logo.svg) center / contain no-repeat; opacity: .15; animation: yy-respira 6s ease-in-out infinite; }
+.panel-f::after { border: 0; border-radius: 0; left: 22px; right: 22px; top: 150px; height: 230px;
+  -webkit-mask: url(logo.svg) center / contain no-repeat; mask: url(logo.svg) center / contain no-repeat;
+  background: linear-gradient(110deg, transparent 38%, rgba(255,236,170,.0) 42%, rgba(255,236,170,.35) 50%, rgba(255,236,170,0) 58%, transparent 62%) 160% 0 / 260% 100% no-repeat;
+  animation: yy-destello 7s ease-in-out infinite; }
+@keyframes yy-respira { 0%, 100% { opacity: .13; filter: drop-shadow(0 0 0 rgba(210,155,50,0)); } 50% { opacity: .22; filter: drop-shadow(0 0 16px rgba(210,155,50,.35)); } }
+@keyframes yy-destello { 0%, 50% { background-position: 160% 0; } 80%, 100% { background-position: -60% 0; } }
+.pf-brillo { position: absolute; z-index: -1; left: 22px; right: 22px; top: 150px; height: 230px; pointer-events: none; }
+.pf-brillo i { position: absolute; width: 14px; height: 14px; opacity: 0; background: radial-gradient(circle, #FFF4CF 0 1.5px, transparent 2.5px), linear-gradient(90deg, transparent 45%, rgba(255,236,170,.9) 50%, transparent 55%), linear-gradient(0deg, transparent 45%, rgba(255,236,170,.9) 50%, transparent 55%); animation: yy-chispa 7s ease-in-out infinite; }
+.pf-brillo i:nth-child(1) { left: 33%; top: 12%; animation-delay: 4.1s; }
+.pf-brillo i:nth-child(2) { left: 64%; top: 14%; animation-delay: 4.9s; width: 10px; height: 10px; }
+.pf-brillo i:nth-child(3) { left: 50%; top: 52%; animation-delay: 5.6s; width: 12px; height: 12px; }
+@keyframes yy-chispa { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 6% { opacity: 1; transform: scale(1.25) rotate(45deg); } 14% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+@media (max-width: 899px) { .panel-f::after, .pf-brillo { top: 90px; } }
+@media (prefers-reduced-motion: reduce) { .panel-f::before, .panel-f::after, .pf-brillo i { animation: none; } }
 </style>
 </head>
 <body>
@@ -719,7 +736,7 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 
 <main class="wrap">
   <div class="patio">
-    <aside class="panel-f" id="panel-f" aria-label="Filtros del patio">
+    <aside class="panel-f" id="panel-f" aria-label="Filtros del patio"><span class="pf-brillo" aria-hidden="true"><i></i><i></i><i></i></span>
       <div class="pf-cab"><h2>Encuentra tu máquina</h2><p id="pf-conteo" aria-live="polite"></p></div>
       <label class="pf-buscar"><span class="sr-only">Buscar en el patio</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="pf-q" placeholder="Marca, modelo o número de lote" autocomplete="off"></label>
       <div class="pf-grupo" id="g-oferta-caja"><div class="pf-tit">Ofertas del patio</div><div class="pf-chips" id="g-oferta"></div></div>
@@ -750,7 +767,7 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
     </aside>
     <div class="lotes">
       <section class="destacado" aria-label="Lotes destacados de la semana">
-      <div class="rotulito"><span>Lotes destacados · <span id="semana"></span></span></div>
+      <div class="rotulito"><span>Lote destacado</span></div>
       <div class="carrusel" id="carrusel">
         <div id="slides" aria-live="polite"></div>
         <div class="mando">
@@ -1196,7 +1213,7 @@ function pintar() {
   const rot = []; for (let k = 0; rot.length < cuantos && k < pool.length; k++) { const e = pool[k]; if (!manual.includes(e) && !rot.includes(e)) rot.push(e); }
   const sel = manual.concat(rot).slice(0, cuantos);
   const ini = new Date(lunes0 + periodo * PASO);
-  document.getElementById("semana").textContent = "cambian cada 3 días · desde el " + ini.toLocaleDateString("es-CO", { day: "numeric", month: "long", timeZone: "America/Bogota" });
+  const semEl = document.getElementById("semana"); if (semEl) semEl.textContent = "cambian cada 3 días · desde el " + ini.toLocaleDateString("es-CO", { day: "numeric", month: "long", timeZone: "America/Bogota" });
   const slides = document.getElementById("slides"), puntos = document.getElementById("puntos"), barra = document.getElementById("barra");
   const total = combos.length + sel.length;
   slides.innerHTML = combos.map((c, i) => `<div class="slide" role="group" aria-roledescription="combo destacado" aria-label="${i + 1} de ${total}">${comboHTML(c)}</div>`).join("")
