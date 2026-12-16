@@ -1,22 +1,23 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:'Alfa Slab One';src:url('../fonts/gf/ofl/alfaslabone/AlfaSlabOne-Regular.ttf')}
-@font-face{font-family:'Zilla Slab';font-weight:600;src:url('../fonts/gf/ofl/zillaslab/ZillaSlab-SemiBold.ttf')}
-@font-face{font-family:'Zilla Slab';font-weight:700;src:url('../fonts/gf/ofl/zillaslab/ZillaSlab-Bold.ttf')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;src:url('../fonts/gf/ofl/barlowcondensed/BarlowCondensed-ExtraBold.ttf')}
+@font-face{font-family:'Barlow';font-weight:700;src:url('../fonts/gf/ofl/barlow/Barlow-Bold.ttf')}
+@font-face{font-family:'Barlow';font-weight:600;src:url('../fonts/gf/ofl/barlow/Barlow-SemiBold.ttf')}
+@font-face{font-family:'Barlow';font-weight:400;src:url('../fonts/gf/ofl/barlow/Barlow-Regular.ttf')}
 body{margin:0}
 .c{width:1200px;height:630px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#1E1E1E,#0E0E0E 70%);display:flex;align-items:center;gap:56px;padding:0 70px 40px;box-sizing:border-box}
 .c img{width:260px}
-h1{margin:0;font-family:'Alfa Slab One';font-weight:400;font-size:104px;line-height:.95;color:#fff}
-h1 em{font-style:normal;color:#FFC20E}
-.by{font-family:'Zilla Slab';font-weight:700;font-size:46px;color:#C9A227;margin-top:10px;display:flex;align-items:center;gap:16px}
+h1{margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:104px;line-height:.95;color:#fff}
+h1 em{font-style:normal;color:#D29B32}
+.by{font-family:'Barlow';font-weight:700;font-size:46px;color:#C9A227;margin-top:10px;display:flex;align-items:center;gap:16px}
 .by:before{content:"";width:50px;height:4px;background:#C9A227}
-.sl{font-family:'Zilla Slab';font-weight:600;font-size:34px;color:#ECE8DE;margin-top:14px}
-.sl b{color:#FFC20E}
-.wa{margin-top:22px;display:inline-block;background:#FFC20E;color:#0E0E0E;font-family:'Alfa Slab One';font-size:30px;padding:10px 26px;border-radius:999px}
+.sl{font-family:'Barlow';font-weight:600;font-size:34px;color:#ECE8DE;margin-top:14px}
+.sl b{color:#D29B32}
+.wa{margin-top:22px;display:inline-block;background:#D29B32;color:#0E0E0E;font-family:'Barlow Condensed';font-weight:800;font-size:30px;padding:10px 26px;border-radius:999px}
 svg.p{position:absolute;left:0;bottom:0;width:100%;height:46px}
-</style></head><body><div class="c"><img src="../site/logo.svg"><div>
+</style></head><body><div class="c"><img src="logo.svg"><div>
 <h1>YELLOW <em>YARD</em></h1><div class="by">by Nestor Sierra</div>
 <div class="sl">Tu próxima máquina está en el <b>patio amarillo</b>.</div>
-<div class="wa">WhatsApp 301 795 9540 · Barranquilla</div></div>
-<svg class="p" viewBox="0 0 1200 46" preserveAspectRatio="none"><path id="g" fill="#FFC20E"/></svg></div>
-<script>let d="",x=0,s=5;while(x<1200){s=(s*9301+49297)%233280;const h=14+(s/233280)*26,w=9+(s%6);d+="M"+x+" 46 L"+(x+w/2+((s%7)-3))+" "+(46-h)+" L"+(x+w)+" 46 Z ";x+=w*.65}document.getElementById("g").setAttribute("d",d+"M0 40 H1200 V46 H0Z")</script>
+<div class="wa">WhatsApp 301 795 9540 · Yellow Yard</div></div>
+<svg class="p" viewBox="0 0 1200 46" preserveAspectRatio="none"><path id=g fill="none" stroke="#D29B32" stroke-width="3.2" stroke-linecap="round"/></svg></div>
+<script>let d="M0 57 H1080 ";for(const x of [255,525,795]){d+=`M${x+15} 57 L${x+9.6} 34 M${x+28.5} 57 L${x+31.2} 16 M${x+43.5} 57 L${x+52.8} 30 `}document.getElementById("g").setAttribute("d",d)</script>
 </body></html>
