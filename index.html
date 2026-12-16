@@ -680,6 +680,20 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 @keyframes yy-chispa { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 6% { opacity: 1; transform: scale(1.25) rotate(45deg); } 14% { opacity: 0; transform: scale(.4) rotate(90deg); } }
 @media (max-width: 899px) { .panel-f::after, .pf-brillo { top: 90px; } }
 @media (prefers-reduced-motion: reduce) { .panel-f::before, .panel-f::after, .pf-brillo i { animation: none; } }
+
+/* 16 dic 2026 (tarde): en computador, «Compra directa» y el pie más altos para que se vean los videos completos */
+@media (min-width: 900px) {
+  .directo.con-video { min-height: 340px; display: flex; align-items: center; }
+  .directo.con-video .wrap { width: 100%; padding-block: 64px; }
+  .directo.con-video h2 { font-size: clamp(30px, 3.2vw, 44px); }
+  .directo.con-video p { font-size: 19px; }
+  .directo.con-video > .vfondo, .directo.con-video > .vfondo.listo { opacity: .34; object-position: 50% 50%; }
+  footer.con-video { min-height: 430px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .directo.con-video::after, footer.con-video::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .directo.con-video::after { background: linear-gradient(90deg, rgba(10,9,7,.78) 0%, rgba(10,9,7,.45) 45%, rgba(10,9,7,.55) 100%); }
+  footer.con-video::after { background: linear-gradient(180deg, rgba(10,9,7,.1) 0%, rgba(10,9,7,.35) 45%, rgba(10,9,7,.85) 100%); }
+  footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .3; object-position: 50% 52%; filter: grayscale(.15) brightness(.95); }
+}
 </style>
 </head>
 <body>
