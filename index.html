@@ -700,7 +700,8 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 @media (min-width: 900px) {
   .tramo { position: relative; isolation: isolate; overflow: hidden; background: var(--negro); }
   .tramo > .tramo-v { display: block; z-index: -1; filter: brightness(.62) contrast(1.05); }
-  .tramo > .tramo-v, .tramo > .tramo-v.listo { opacity: 1; }
+  .tramo > .tramo-v { opacity: 0; transition: opacity .6s ease; }
+  .tramo > .tramo-v.activo { opacity: 1; }
   .tramo .rotulo .fondo, .tramo .rotulo .vfondo.heroe, .tramo .directo > .vfondo { display: none; }
   .tramo .rotulo, .tramo .hierba { background: transparent; }
   .tramo .contacto { background: rgba(20,18,14,.72); }
@@ -713,7 +714,7 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 <body>
 
 
-<div class="tramo"><video class="vfondo tramo-v" data-src="video/patio-dron-720.mp4" data-solo-pc="1" poster="video/patio-dron.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+<div class="tramo"><video class="vfondo tramo-v" data-solo-pc="1" poster="video/patio-dron.jpg" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><video class="vfondo tramo-v" data-solo-pc="1" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
 <header class="rotulo">
   <div class="fondo" aria-hidden="true"></div><video class="vfondo heroe" data-src="video/patio-puerto-540.mp4" data-hd="video/patio-puerto-1080.mp4" poster="video/patio-puerto.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="velo" aria-hidden="true"></div><div class="polvo" aria-hidden="true"></div>
   <div class="wrap">
@@ -1944,11 +1945,35 @@ function prepararHistoria(e) {
   if (ahorro || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const pc = innerWidth >= 900;
   document.querySelectorAll("video.vfondo[data-pc]").forEach(v => { if (pc) { v.dataset.src = v.dataset.pc; v.poster = v.dataset.pcPoster; } });
-  const vids = [...document.querySelectorAll("video.vfondo")].filter(v => pc ? !v.classList.contains("heroe") && !v.closest(".directo") : !v.dataset.soloPc);
+  const vids = [...document.querySelectorAll("video.vfondo")].filter(v => pc ? !v.classList.contains("heroe") && !v.closest(".directo") && !v.classList.contains("tramo-v") : !v.dataset.soloPc);
   const cargar = v => { if (!v.src) { v.src = (v.dataset.hd && innerWidth >= 900) ? v.dataset.hd : v.dataset.src; v.addEventListener("playing", () => v.classList.add("listo"), { once: true }); } v.play().catch(() => {}); };
   if (!("IntersectionObserver" in window)) { vids.forEach(cargar); return; }
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? cargar(e.target) : e.target.pause()), { rootMargin: "150px 0px" });
   vids.forEach(v => io.observe(v));
+})();
+</script>
+<script>
+/* Computador: portada + «Compra directa» alternan dron → puerto → dron, sin corte */
+(function () {
+  if (innerWidth < 900 || matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData)) return;
+  const [a, b] = document.querySelectorAll(".tramo > .tramo-v");
+  if (!a || !b) return;
+  const lista = ["video/patio-dron-720.mp4", "video/patio-puerto-1080.mp4"];
+  const vids = [a, b];
+  let i = 0;
+  a.src = lista[0]; b.src = lista[1]; b.preload = "auto";
+  const turno = () => {
+    const v = vids[i % 2], otro = vids[(i + 1) % 2];
+    v.currentTime = 0;
+    v.play().then(() => { v.classList.add("activo"); otro.classList.remove("activo"); }).catch(() => v.classList.add("activo"));
+  };
+  vids.forEach(v => v.addEventListener("ended", () => { i++; turno(); }));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = vids[i % 2];
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }));
+  io.observe(document.querySelector(".tramo"));
+  turno();
 })();
 </script>
 </body>
