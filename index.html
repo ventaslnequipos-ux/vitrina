@@ -703,9 +703,11 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
   .tramo > .tramo-v { opacity: 0; transition: opacity .6s ease; }
   .tramo > .tramo-v.activo { opacity: 1; }
   .tramo .rotulo .fondo, .tramo .rotulo .vfondo.heroe, .tramo .directo > .vfondo { display: none; }
-  .tramo .rotulo, .tramo .hierba { background: transparent; }
-  .tramo .contacto { background: rgba(20,18,14,.72); }
-  .tramo .directo, .tramo .directo.con-video { background: linear-gradient(90deg, rgba(10,9,7,.8), rgba(10,9,7,.45) 60%, rgba(10,9,7,.25)); min-height: 0; }
+  .tramo .rotulo { background: transparent; }
+  .tramo .rotulo .velo { background: linear-gradient(90deg, rgba(13,13,13,.94) 0%, rgba(13,13,13,.7) 50%, rgba(13,13,13,.35) 100%), linear-gradient(0deg, rgba(13,13,13,.6) 0%, rgba(13,13,13,0) 40%); }
+  .tramo .hierba, .tramo .contacto { background: linear-gradient(90deg, rgba(13,13,13,.97) 0%, rgba(13,13,13,.88) 50%, rgba(13,13,13,.74) 100%); }
+  .tramo .contacto { border-block: 0; }
+  .tramo .directo, .tramo .directo.con-video { background: linear-gradient(180deg, rgba(13,13,13,.6) 0, rgba(13,13,13,0) 140px), linear-gradient(90deg, rgba(13,13,13,.9) 0%, rgba(13,13,13,.62) 50%, rgba(13,13,13,.42) 100%); min-height: 0; }
   .tramo .directo.con-video::after { display: none; }
   .tramo .directo.con-video .wrap { padding-block: 40px; }
 }
