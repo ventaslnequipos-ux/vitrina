@@ -683,16 +683,16 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 
 /* 16 dic 2026 (tarde): en computador, «Compra directa» y el pie más altos para que se vean los videos completos */
 @media (min-width: 900px) {
-  .directo.con-video { min-height: 340px; display: flex; align-items: center; }
+  .directo.con-video { min-height: clamp(460px, 40vw, 640px); display: flex; align-items: center; }
   .directo.con-video .wrap { width: 100%; padding-block: 64px; }
   .directo.con-video h2 { font-size: clamp(30px, 3.2vw, 44px); }
   .directo.con-video p { font-size: 19px; }
-  .directo.con-video > .vfondo, .directo.con-video > .vfondo.listo { opacity: .34; object-position: 50% 50%; }
-  footer.con-video { min-height: 430px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .directo.con-video > .vfondo, .directo.con-video > .vfondo.listo { opacity: .42; object-position: 50% 50%; }
+  footer.con-video { min-height: clamp(500px, 48vw, 760px); display: flex; flex-direction: column; justify-content: flex-end; }
   .directo.con-video::after, footer.con-video::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .directo.con-video::after { background: linear-gradient(90deg, rgba(10,9,7,.78) 0%, rgba(10,9,7,.45) 45%, rgba(10,9,7,.55) 100%); }
   footer.con-video::after { background: linear-gradient(180deg, rgba(10,9,7,.1) 0%, rgba(10,9,7,.35) 45%, rgba(10,9,7,.85) 100%); }
-  footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .3; object-position: 50% 52%; filter: grayscale(.15) brightness(.95); }
+  footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .4; object-position: 50% 35%; filter: grayscale(.15) brightness(.95); }
 }
 </style>
 </head>
