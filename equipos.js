@@ -110,7 +110,7 @@ const EQUIPOS = [
     specs: [["Tren de rodaje", "Nuevo"], ["Estado", "Totalmente ajustada, cero fugas"], ["Cabina", "Cerrada"], ["Fabricación", "Brasil"]] },
   { lote: "57", img: "img/l57-7ee3d523.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 140K", anio: 2015, uso: "12.000 h", precio: 650000000, fotos: ["img/l57-4199e329.jpg", "img/l57-46e389eb.jpg"],
     specs: [["Estado", "Perfecto estado mecánico y físico"], ["Cabina", "Cerrada"], ["Ripper trasero", "Sí"], ["Eje trasero", "Tándem"]] },
-  { lote: "58", img: "img/l58-f30ce9a2.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Doosan DX140LCA", anio: 2022, uso: "8.000 h", precio: 450000000, fotos: ["img/l58-442148f7.jpg"],
+  { lote: "58", img: "img/l58-be91114d.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Doosan DX140LCA", anio: 2022, uso: "8.000 h", precio: 450000000, fotos: ["img/l58-f30ce9a2.jpg", "img/l58-442148f7.jpg"],
     specs: [["Sistema", "Mecánico, nada electrónico"], ["Cabina", "Cerrada"]] },
 ];
 // Fecha de ingreso al catálogo: la etiqueta "Nuevo ingreso" se muestra 15 días y luego se quita sola.
