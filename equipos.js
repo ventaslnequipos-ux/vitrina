@@ -102,7 +102,7 @@ const EQUIPOS = [
     specs: [["Tipo", "Doble cabina"], ["Estado", "Disponible"]] },
   { lote: "53", img: "img/l53-446e5cb4.jpg", tipo: "Bulldozers", cat: "Bulldozer sobre orugas", nombre: "John Deere 650J LGP", anio: 2022, uso: "7.000 h", precio: 490000000,
     specs: [["Configuración", "LGP (zapatas anchas)"], ["Cabina", "Cerrada con estructura de protección"], ["Ripper trasero", "Sí"]] },
-  { lote: "54", img: "img/l54-a3c92aa8.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "SANY SY135C", anio: 2024, uso: "5.000 h", precio: 350000000,
+  { lote: "54", img: "img/l54-a3c92aa8.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "SANY SY135C", anio: 2024, uso: "5.000 h", precio: 399000000,
     specs: [["Cabina", "Cerrada"]] },
   { lote: "55", img: "img/l55-635eb83b.jpg", tipo: "Minicargadores", cat: "Minicargador", nombre: "Caterpillar 236D", anio: 2018, uso: "8.000 h", precio: 120000000,
     specs: [["Estado", "100 % operativo"], ["Mantenimientos", "Al día"], ["Hoja de vida", "Al día"], ["Rodaje", "Llantas"]] },
@@ -110,6 +110,8 @@ const EQUIPOS = [
     specs: [["Tren de rodaje", "Nuevo"], ["Estado", "Totalmente ajustada, cero fugas"], ["Cabina", "Cerrada"], ["Fabricación", "Brasil"]] },
   { lote: "57", img: "img/l57-7ee3d523.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 140K", anio: 2015, uso: "12.000 h", precio: 650000000, fotos: ["img/l57-4199e329.jpg", "img/l57-46e389eb.jpg"],
     specs: [["Estado", "Perfecto estado mecánico y físico"], ["Cabina", "Cerrada"], ["Ripper trasero", "Sí"], ["Eje trasero", "Tándem"]] },
+  { lote: "58", img: "img/l58-f30ce9a2.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Doosan DX140LCA", anio: 2022, uso: "8.000 h", precio: 450000000, fotos: ["img/l58-442148f7.jpg"],
+    specs: [["Sistema", "Mecánico, nada electrónico"], ["Cabina", "Cerrada"]] },
 ];
 // Fecha de ingreso al catálogo: la etiqueta "Nuevo ingreso" se muestra 15 días y luego se quita sola.
 const INGRESOS = {
@@ -152,6 +154,7 @@ const INGRESOS = {
   "Caterpillar 236D": "2026-12-02",
   "Caterpillar 320GC": "2026-12-02",
   "Caterpillar 140K": "2026-12-18",
+  "Doosan DX140LCA": "2026-12-18",
 };
 // Equipos vendidos: nombre del equipo y fecha de venta. Siguen en el catálogo con el sello "Equipo vendido", al final de la lista,
 // sin precio y fuera de destacados, cinta y "Nuevo ingreso". Se marcan desde el control privado (estado "Vendido").
