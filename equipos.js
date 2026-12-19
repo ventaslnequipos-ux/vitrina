@@ -108,6 +108,8 @@ const EQUIPOS = [
     specs: [["Estado", "100 % operativo"], ["Mantenimientos", "Al día"], ["Hoja de vida", "Al día"], ["Rodaje", "Llantas"]] },
   { lote: "56", img: "img/l56-4117cd2b.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Caterpillar 320GC", anio: 2019, uso: "12.000 h", precio: 500000000, fotos: ["img/l56-381ffaeb.jpg", "img/l56-8b788116.jpg", "img/l56-2d6c9538.jpg", "img/l56-050d9aec.jpg", "img/l56-83835a7b.jpg", "img/l56-64565ad7.jpg"],
     specs: [["Tren de rodaje", "Nuevo"], ["Estado", "Totalmente ajustada, cero fugas"], ["Cabina", "Cerrada"], ["Fabricación", "Brasil"]] },
+  { lote: "57", img: "img/l57-7ee3d523.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 140K", anio: 2015, uso: "12.000 h", precio: 650000000, fotos: ["img/l57-4199e329.jpg", "img/l57-46e389eb.jpg"],
+    specs: [["Estado", "Perfecto estado mecánico y físico"], ["Cabina", "Cerrada"], ["Ripper trasero", "Sí"], ["Eje trasero", "Tándem"]] },
 ];
 // Fecha de ingreso al catálogo: la etiqueta "Nuevo ingreso" se muestra 15 días y luego se quita sola.
 const INGRESOS = {
@@ -149,6 +151,7 @@ const INGRESOS = {
   "SANY SY135C": "2026-11-30",
   "Caterpillar 236D": "2026-12-02",
   "Caterpillar 320GC": "2026-12-02",
+  "Caterpillar 140K": "2026-12-18",
 };
 // Equipos vendidos: nombre del equipo y fecha de venta. Siguen en el catálogo con el sello "Equipo vendido", al final de la lista,
 // sin precio y fuera de destacados, cinta y "Nuevo ingreso". Se marcan desde el control privado (estado "Vendido").
@@ -158,7 +161,7 @@ const VENDIDOS = {
   "Bobcat 853": "2026-12-03",
 };
 // Precio anterior de los equipos que bajaron de precio (se muestra tachado 30 días). Lo calcula publicar.py.
-const PRECIO_ANTES = {"03": {"antes": 250000000, "desde": "2026-11-06"}, "09": {"antes": 60000000, "desde": "2026-11-06"}, "11": {"antes": 90000000, "desde": "2026-11-06"}, "31": {"antes": 95000000, "desde": "2026-11-16"}, "39": {"antes": 85000000, "desde": "2026-11-13"}};
+const PRECIO_ANTES = {};
 // Combos: varios lotes juntos con precio especial. Se arman en el control privado (campo combo).
 const COMBOS = [{"id": "combo-03-04", "nombre": "Combo motoniveladora + vibrocompactador", "lotes": ["03", "04"], "precio": 315000000}];
 // Carrusel de destacados: rota solo cada lunes (mínimo 3 o el 10 % del total). Si un equipo debe quedar fijo, poner su nombre aquí.
