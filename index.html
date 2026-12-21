@@ -746,7 +746,10 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 @media(max-width:420px){.nv-logo{font-size:22px}.nv-nav{gap:8px}.nv-nav .nv-btn{padding:8px 10px;font-size:14px}}
 
 .nv-hero{position:relative;min-height:calc(100vh - 62px);display:flex;align-items:flex-end;overflow:hidden;background:var(--negro)}
-.nv-hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nv-hero{background:#0d0d0d url(video/patio-puerto.jpg) center/cover no-repeat}
+.nv-hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.nv-hero>video.on{opacity:1}
+.vfondo:not(.listo){opacity:0!important}
 .nv-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.1),rgba(13,13,13,.35) 45%,rgba(13,13,13,.97))}
 .nv-hero .wrap{position:relative;z-index:1;padding-bottom:56px;width:100%}
 .nv-hero h1{margin:0;font-family:var(--rotulo);font-weight:800;font-size:clamp(64px,10vw,150px);line-height:.95;text-transform:uppercase;color:#fff}
@@ -892,7 +895,7 @@ body.modo-aliado .nv-solo-nestor, body.modo-cliente .nv-solo-nestor{display:none
 
 <div id="inicio" class="nv-vista">
 <section class="nv-hero">
-  <video id="nv-vhero" muted playsinline autoplay preload="metadata" poster="video/patio-puerto.jpg" aria-hidden="true" tabindex="-1"></video>
+  <video id="nv-vhero" muted playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="video/patio-puerto-1080.mp4" type="video/mp4" media="(min-width: 900px)"><source src="video/patio-puerto-540.mp4" type="video/mp4"></video>
   <div class="wrap">
     <h1>Yellow <b>Yard</b></h1>
     <p class="nv-ley">Maquinaria pesada que puedes <em>ver y probar</em>.</p>
@@ -2250,15 +2253,19 @@ function prepararHistoria(e) {
   // video de portada: puerto y luego dron, uno detrás del otro
   const vh = $("nv-vhero");
   if (vh) {
-    const hd = innerWidth >= 900, ahorro = navigator.connection && navigator.connection.saveData;
-    const V = [{ src: hd ? "video/patio-puerto-1080.mp4" : "video/patio-puerto-540.mp4", poster: "video/patio-puerto.jpg" }, { src: hd ? "video/patio-dron-720.mp4" : "video/patio-dron.mp4", poster: "video/patio-dron.jpg" }];
-    vh.muted = true; vh.defaultMuted = true; vh.setAttribute("muted", ""); vh.setAttribute("playsinline", ""); vh.setAttribute("webkit-playsinline", ""); vh.controls = false;
-    let k = 0; const pon = i => { k = i; vh.poster = V[i].poster; vh.src = V[i].src; vh.load(); vh.play().catch(() => {}); };
+    // el primer video arranca desde el HTML (sin esperar el script); el botón de play nunca se ve: el video queda invisible hasta que corre y debajo está la foto
+    const hd = innerWidth >= 900;
+    const V = [hd ? "video/patio-puerto-1080.mp4" : "video/patio-puerto-540.mp4", hd ? "video/patio-dron-720.mp4" : "video/patio-dron.mp4"];
+    vh.muted = true; vh.defaultMuted = true; vh.controls = false;
+    const ver = () => vh.classList.add("on");
+    vh.addEventListener("playing", ver);
+    let k = 0; const pon = i => { k = i; vh.src = V[i]; vh.play().catch(() => {}); };
     vh.addEventListener("ended", () => pon((k + 1) % V.length));
-    if (quieto) { vh.removeAttribute("autoplay"); vh.poster = V[0].poster; } else pon(ahorro ? 0 : 0);
+    if (quieto) { vh.removeAttribute("autoplay"); vh.pause(); }
+    else { if (!vh.paused && vh.readyState > 2) ver(); vh.play().catch(() => {}); }
   }
   // si el celular bloqueó la reproducción automática (ahorro de batería), arranca los videos al primer toque o desplazamiento
-  const arrancar = () => document.querySelectorAll("video.vfondo, #nv-vhero").forEach(v => { v.muted = true; if (v.src && v.paused && !quieto) v.play().catch(() => {}); });
+  const arrancar = () => document.querySelectorAll("video.vfondo, #nv-vhero").forEach(v => { v.muted = true; if ((v.currentSrc || v.src) && v.paused && !quieto) v.play().catch(() => {}); });
   ["touchstart", "pointerdown", "scroll", "keydown"].forEach(ev => addEventListener(ev, arrancar, { once: true, passive: true }));
   addEventListener("pageshow", arrancar);
 
