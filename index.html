@@ -857,6 +857,19 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 .nv-cattop h2{margin:0;font-family:var(--rotulo);font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1;text-transform:uppercase;color:#fff}
 .nv-cattop p{margin:4px 0 0;color:var(--gris)}
 .lotes .destacado{display:none!important}
+.chapa.reserv{background:#0d0d0d;color:var(--ama);border:1.5px solid var(--ama)}
+.int-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--linea)}
+.int-tabs button{min-height:56px;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--gris);font:800 16px var(--rotulo);text-transform:uppercase;cursor:pointer;padding:6px 4px;line-height:1.1}
+.int-tabs button small{display:block;font:600 11.5px var(--texto);text-transform:none;color:var(--gris);margin-top:2px}
+.int-tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--ama);background:#1c1a16}
+.int-tabs button[aria-selected=true] small{color:var(--ama)}
+.int-expl{margin:0;font-size:14.5px;color:var(--hueso);background:#1c1a16;border-left:3px solid var(--ama);padding:8px 10px}
+.int-aviso{color:var(--ama);font-weight:600}
+.int-g{display:flex;flex-direction:column;gap:12px}
+.int-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:440px){.int-2{grid-template-columns:1fr}}
+.interes label.int-chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;font-size:13.5px;color:var(--gris)}
+.interes label.int-chk input{min-height:0;width:20px;height:20px;accent-color:var(--ama);flex:none;margin-top:1px;padding:0}
 .nv-vista[hidden]{display:none!important}
 .nv-hero>video::-webkit-media-controls,.vfondo::-webkit-media-controls{display:none!important}
 .nv-hero>video::-webkit-media-controls-start-playback-button,.vfondo::-webkit-media-controls-start-playback-button,.nv-hero>video::-webkit-media-controls-panel,.vfondo::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0}
@@ -1109,20 +1122,43 @@ body.modo-aliado .nv-solo-nestor, body.modo-cliente .nv-solo-nestor{display:none
 </div>
 
 <dialog class="interes" id="interes" aria-labelledby="int-titulo">
-  <div class="cab"><div><small id="int-lote">Lote</small><h2 id="int-titulo">Hacer oferta</h2></div><button type="button" class="cerrar" id="int-cerrar" aria-label="Cerrar">×</button></div>
+  <div class="cab"><div><small id="int-lote">Lote</small><h2 id="int-titulo">Reservar u ofertar</h2></div><button type="button" class="cerrar" id="int-cerrar" aria-label="Cerrar">×</button></div>
+  <div class="int-tabs" role="tablist" aria-label="Qué quieres hacer">
+    <button type="button" role="tab" data-im="reservar" aria-selected="true">Reservar 48 h<small>Sin costo</small></button>
+    <button type="button" role="tab" data-im="separar" aria-selected="false">Separar<small>Con abono</small></button>
+    <button type="button" role="tab" data-im="oferta" aria-selected="false">Oferta formal<small>Tu precio</small></button>
+  </div>
   <form id="int-form" novalidate>
     <p class="ref" id="int-ref"></p>
-    <label><span>Tu oferta (COP) <span class="req">*</span></span><input id="int-oferta" name="oferta" class="monto" inputmode="numeric" autocomplete="off" placeholder="$ 0" required></label>
-    <label><span>Celular / WhatsApp <span class="req">*</span></span><input id="int-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567" required></label>
-    <label>Forma de pago (opcional)<select id="int-pago" name="pago"><option value="">Seleccionar…</option><option>De contado</option><option>Financiado</option><option>Permuta + dinero</option><option>Por definir</option></select></label>
-    <label>Nombre (opcional)<input id="int-nombre" name="nombre" autocomplete="name"></label>
-    <label>Ciudad (opcional)<input id="int-ciudad" name="ciudad" autocomplete="address-level2"></label>
-    <label>Correo (opcional)<input id="int-correo" name="correo" type="email" autocomplete="email"></label>
-    <label>Comentario (opcional)<textarea id="int-msg" name="mensaje" placeholder="Por ejemplo: puedo verlo esta semana, pago al recibir"></textarea></label>
-    <label class="trampa" aria-hidden="true">No llenar<input id="int-web" name="web" tabindex="-1" autocomplete="off"></label>
-    <p class="nota">Presento tu oferta al propietario y te respondo por WhatsApp si es aceptada o con una contraoferta.</p>
+    <p class="int-expl" id="int-expl"></p>
+    <div class="int-g" data-m="reservar">
+      <div class="int-2"><label><span>Día de la visita <span class="req">*</span></span><input id="int-fecha" type="date"></label>
+      <label>Hora aproximada<select id="int-hora"><option value="">Seleccionar…</option><option>En la mañana</option><option>Al mediodía</option><option>En la tarde</option></select></label></div>
+    </div>
+    <div class="int-g" data-m="separar">
+      <label><span>Abono que propones (COP) <span class="req">*</span></span><input id="int-abono" class="monto" inputmode="numeric" autocomplete="off" placeholder="$ 0"></label>
+      <div class="int-2"><label>Plazo para completar el pago<select id="int-plazo"><option>5 días hábiles</option><option selected>7 días hábiles</option><option>10 días hábiles</option></select></label>
+      <label>Cómo pagarías el saldo<select id="int-pago-s"><option value="">Seleccionar…</option><option>De contado</option><option>Crédito o leasing</option><option>Permuta + dinero</option><option>Por definir</option></select></label></div>
+      <label class="int-chk"><input type="checkbox" id="int-insp-s"><span>Quiero que el abono quede sujeto a inspección del equipo</span></label>
+    </div>
+    <div class="int-g" data-m="oferta">
+      <label><span>Tu oferta (COP) <span class="req">*</span></span><input id="int-oferta" class="monto" inputmode="numeric" autocomplete="off" placeholder="$ 0"></label>
+      <div class="int-2"><label>Forma de pago<select id="int-pago"><option value="">Seleccionar…</option><option>De contado</option><option>Crédito o leasing</option><option>Permuta + dinero</option><option>Por definir</option></select></label>
+      <label>Cuándo cerrarías<select id="int-cierre"><option value="">Seleccionar…</option><option>Esta semana</option><option>En 15 días</option><option>En 30 días</option><option>Por definir</option></select></label></div>
+      <div class="int-2"><label>Mi oferta vale por<select id="int-vig"><option>3 días</option><option selected>5 días</option><option>8 días</option></select></label>
+      <label>Empresa (opcional)<input id="int-empresa" autocomplete="organization"></label></div>
+      <label class="int-chk"><input type="checkbox" id="int-insp"><span>Mi oferta está sujeta a inspección del equipo</span></label>
+    </div>
+    <div class="int-2"><label><span>Nombre <span class="req">*</span></span><input id="int-nombre" autocomplete="name"></label>
+    <label><span>Celular / WhatsApp <span class="req">*</span></span><input id="int-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567"></label></div>
+    <div class="int-2"><label>Ciudad<input id="int-ciudad" autocomplete="address-level2"></label>
+    <label class="int-doc">Cédula o NIT (opcional)<input id="int-doc" inputmode="numeric" autocomplete="off"></label></div>
+    <label>Comentario (opcional)<textarea id="int-msg" placeholder="Por ejemplo: voy con mi mecánico, necesito transporte a Montería"></textarea></label>
+    <label class="trampa" aria-hidden="true">No llenar<input id="int-web" tabindex="-1" autocomplete="off"></label>
+    <label class="int-chk"><input type="checkbox" id="int-ok"><span>Autorizo a Yellow Yard by Nestor Sierra a usar estos datos para atender mi solicitud y compartirlos con el propietario del equipo (Ley 1581 de 2012).</span></label>
+    <p class="nota" id="int-nota"></p>
     <p class="nota" id="int-error" role="alert" hidden></p>
-    <button type="submit" class="boton" id="int-enviar">Enviar oferta</button>
+    <button type="submit" class="boton" id="int-enviar">Enviar por WhatsApp</button>
   </form>
   <div class="listo" id="int-listo" hidden></div>
 </dialog>
@@ -1237,8 +1273,12 @@ function galeriaHTML(e) {
   return `<div class="galeria">${fotos.length > 1 ? `<div class="miniaturas" role="group" aria-label="Fotos del ${esc(e.nombre)}">${fotos.map((f, i) => `<button type="button" data-ver-foto="${esc(f)}" aria-pressed="${i === 0}" aria-label="Foto ${i + 1} de ${fotos.length}"><img src="${esc(f)}?v=${VER}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
     ${videos.map((v, i) => `<video src="${esc(v)}" controls playsinline preload="metadata" aria-label="Video ${i + 1} del ${esc(e.nombre)}"></video>`).join("")}</div>`;
 }
+// Reservados: lote y fecha hasta la que está reservado (lo genera publicar.py desde el estado "Reservado" del control)
+const RESV = typeof RESERVADOS !== "undefined" ? RESERVADOS : {};
+const esReservado = e => !esVendido(e) && !!RESV[e.lote] && RESV[e.lote] >= new Date().toLocaleDateString("en-CA", { timeZone: "America/Bogota" });
+const hastaCorto = iso => new Date(iso + "T12:00:00").toLocaleDateString("es-CO", { day: "numeric", month: "short" }).replace(".", "");
 function chapas(e) {
-  const c = [esNuevo(e) ? '<span class="nuevo">Nuevo ingreso</span>' : "", bajo(e) ? '<span class="chapa baja">Bajó de precio</span>' : "", comboDe(e) ? '<span class="chapa combo">Combo</span>' : ""].filter(Boolean);
+  const c = [esReservado(e) ? `<span class="chapa reserv">Reservado hasta ${hastaCorto(RESV[e.lote])}</span>` : "", esNuevo(e) ? '<span class="nuevo">Nuevo ingreso</span>' : "", bajo(e) ? '<span class="chapa baja">Bajó de precio</span>' : "", comboDe(e) ? '<span class="chapa combo">Combo</span>' : ""].filter(Boolean);
   return c.length ? `<span class="chapas">${c.join("")}</span>` : "";
 }
 // Lotes con precio fijo: no reciben ofertas (sin botón «Hacer oferta») y muestran la marca «Precio fijo».
@@ -1270,7 +1310,7 @@ function lote(e, grande, sinId) {
       </div>
       ${notaCombo(e)}
       <dl class="ficha">${ficha.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      ${esVendido(e) ? `<div class="botones"><button type="button" class="boton linea" data-similar="${esc(e.tipo)}">Ver equipos similares</button></div>` : `<div class="botones"><a class="boton wpp" data-consulta="${e.lote}" style="--d: ${(parseInt(e.lote, 10) % 5) * 0.9}s" href="${WA}${msg(e)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar lote por WhatsApp</a>${esFijo(e) ? "" : `<button type="button" class="boton linea interesa" data-lote="${e.lote}">Hacer oferta</button>`}<button type="button" class="boton linea compartir" data-lote="${e.lote}" aria-label="Compartir ${esc(e.nombre)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Compartir</button></div>`}
+      ${esVendido(e) ? `<div class="botones"><button type="button" class="boton linea" data-similar="${esc(e.tipo)}">Ver equipos similares</button></div>` : `<div class="botones"><a class="boton wpp" data-consulta="${e.lote}" style="--d: ${(parseInt(e.lote, 10) % 5) * 0.9}s" href="${WA}${msg(e)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar lote por WhatsApp</a><button type="button" class="boton linea interesa" data-lote="${e.lote}" data-modo="reservar">${esReservado(e) ? "Anotarme de siguiente" : "Reservar"}</button>${esFijo(e) ? "" : `<button type="button" class="boton linea interesa" data-lote="${e.lote}" data-modo="oferta">Hacer oferta</button>`}<button type="button" class="boton linea compartir" data-lote="${e.lote}" aria-label="Compartir ${esc(e.nombre)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Compartir</button></div>`}
     </div>
   </article>`;
 }
@@ -1529,49 +1569,76 @@ document.addEventListener("click", ev => {
   document.querySelector(".lotes").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-// "Hacer oferta": el visitante ofrece un valor por el lote. Celular obligatorio; lo demás es opcional.
-// Si FORMULARIO tiene la dirección del script de Google, la oferta llega a la hoja; siempre se abre WhatsApp
-// con la oferta escrita para que le llegue a Nestor.
+// Reservar, separar u ofertar: tres opciones en un mismo formulario; todo llega por WhatsApp a Nestor (y a la hoja si FORMULARIO tiene dirección).
+// Reservar 48 h: sin costo, con día de visita. Separar: abono que se paga al propietario contra documento firmado. Oferta formal: valor, pago, cierre y vigencia.
 const FORMULARIO = "";
 (function () {
-  const dlg = document.getElementById("interes"), form = document.getElementById("int-form"), listo = document.getElementById("int-listo"), err = document.getElementById("int-error");
-  const inOf = document.getElementById("int-oferta");
+  const $ = id => document.getElementById(id);
+  const dlg = $("interes"), form = $("int-form"), listo = $("int-listo"), err = $("int-error");
   const soloNum = t => parseInt(String(t).replace(/\D/g, ""), 10) || 0;
-  inOf.addEventListener("input", () => { const n = soloNum(inOf.value); inOf.value = n ? cop(n) : ""; });
-  let actualLote = null;
+  form.querySelectorAll(".monto").forEach(i => i.addEventListener("input", () => { const n = soloNum(i.value); i.value = n ? cop(n) : ""; }));
+  const hoyISO = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Bogota" });
+  const fechaLarga = iso => { if (!iso) return ""; const d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" }); };
+  const TXT = {
+    reservar: { tit: "Reservar 48 horas", expl: "Te guardo el equipo 48 horas sin costo para que vengas a verlo. Si llega otro interesado, te aviso primero.", nota: "Te confirmo la reserva por WhatsApp. Si no puedes venir, me avisas y la liberamos.", btn: "Enviar solicitud de reserva" },
+    separar: { tit: "Separar con abono", expl: "Para cuando ya decidiste y necesitas unos días para el pago. El abono se descuenta del precio y se paga al propietario contra un documento firmado.", nota: "No consignes nada todavía: primero te envío el documento de separación para firmar.", btn: "Enviar solicitud de separación" },
+    oferta: { tit: "Oferta formal", expl: "Propón tu precio y condiciones. La presento al propietario y te respondo si es aceptada o con una contraoferta.", nota: "Una oferta no es una compra: nada queda en firme hasta que ambas partes firmen.", btn: "Enviar oferta" }
+  };
+  let modo = "reservar", actual = null;
+  function verModo(m) {
+    modo = m;
+    dlg.querySelectorAll("[data-im]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.im === m)));
+    form.querySelectorAll(".int-g").forEach(g => g.hidden = g.dataset.m !== m);
+    $("int-expl").textContent = TXT[m].expl; $("int-nota").textContent = TXT[m].nota; $("int-enviar").textContent = TXT[m].btn;
+    if (actual) $("int-titulo").textContent = `${TXT[m].tit}: ${actual.nombre}`;
+    err.hidden = true;
+  }
+  dlg.querySelectorAll("[data-im]").forEach(b => b.onclick = () => verModo(b.dataset.im));
   document.addEventListener("click", ev => {
     const b = ev.target.closest(".interesa"); if (!b) return;
-    actualLote = LOTES.find(z => z.lote === b.dataset.lote); if (!actualLote || esFijo(actualLote)) return;
-    document.getElementById("int-lote").textContent = `Lote ${actualLote.lote} · ${actualLote.cat}`;
-    document.getElementById("int-titulo").textContent = `Hacer oferta: ${actualLote.nombre}`;
-    document.getElementById("int-ref").innerHTML = actualLote.precio ? `Precio publicado: <b>${cop(actualLote.precio)}</b>` : "Precio a convenir";
-    form.hidden = false; listo.hidden = true; err.hidden = true;
+    actual = LOTES.find(z => z.lote === b.dataset.lote); if (!actual) return;
+    const fijo = esFijo(actual);
+    dlg.querySelector('[data-im="oferta"]').hidden = fijo;
+    $("int-lote").textContent = `Lote ${actual.lote} · ${actual.cat}`;
+    $("int-ref").innerHTML = (actual.precio ? `Precio publicado: <b>${cop(actual.precio)}</b>` : "Precio a convenir") + (esReservado(actual) ? `<br><span class="int-aviso">Reservado hasta el ${esc(fechaLarga(RESV[actual.lote]))}. Puedes anotarte de siguiente.</span>` : "");
+    $("int-fecha").min = hoyISO();
+    form.hidden = false; listo.hidden = true;
+    verModo(b.dataset.modo === "oferta" && !fijo ? "oferta" : b.dataset.modo === "separar" ? "separar" : "reservar");
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-    setTimeout(() => inOf.focus(), 50);
   });
-  document.getElementById("int-cerrar").onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute("open");
+  $("int-cerrar").onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute("open");
   dlg.addEventListener("click", ev => { if (ev.target === dlg) dlg.close(); });
-  form.addEventListener("submit", async ev => {
+  form.addEventListener("input", () => { err.hidden = true; });
+  const falla = (t, id) => { err.textContent = t; err.hidden = false; if (id) $(id).focus(); };
+  form.addEventListener("submit", ev => {
     ev.preventDefault();
-    const v = id => document.getElementById(id).value.trim();
-    err.hidden = true;
+    const v = id => $(id).value.trim();
     if (v("int-web")) return; // robots
-    const monto = soloNum(v("int-oferta"));
-    if (!monto) { err.textContent = "Escribe el valor de tu oferta."; err.hidden = false; inOf.focus(); return; }
-    if (v("int-tel").replace(/\D/g, "").length < 7) { err.textContent = "Escribe un número de celular válido para responderte."; err.hidden = false; document.getElementById("int-tel").focus(); return; }
-    const e = actualLote, datos = { tipo: "oferta", lote: e.lote, equipo: e.nombre, precio: e.precio ? cop(e.precio) : "", oferta: cop(monto), pago: v("int-pago"), nombre: v("int-nombre"), telefono: v("int-tel"), ciudad: v("int-ciudad"), correo: v("int-correo"), mensaje: v("int-msg"), pagina: location.href };
-    const texto = `Hola Nestor, quiero hacer una OFERTA por el lote ${e.lote}: ${e.nombre}${e.anio ? " (" + e.anio + ")" : ""}.` +
-      `${datos.precio ? "\nPrecio publicado: " + datos.precio : ""}\n*Mi oferta: ${datos.oferta}*` +
-      `${datos.pago ? "\nForma de pago: " + datos.pago : ""}${datos.nombre ? "\nNombre: " + datos.nombre : ""}\nCelular: ${datos.telefono}` +
-      `${datos.ciudad ? "\nCiudad: " + datos.ciudad : ""}${datos.correo ? "\nCorreo: " + datos.correo : ""}${datos.mensaje ? "\nComentario: " + datos.mensaje : ""}` +
-      `\n\nQuedo atento a si es aceptada o a su contraoferta.`;
+    const e = actual;
+    let cuerpo = "";
+    if (modo === "reservar") {
+      if (!v("int-fecha")) return falla("Escoge el día en que vendrías a ver el equipo.", "int-fecha");
+      cuerpo = `*SOLICITUD DE RESERVA (48 horas, sin costo)*\nVisita: ${fechaLarga(v("int-fecha"))}${v("int-hora") ? " · " + v("int-hora") : ""}`;
+    } else if (modo === "separar") {
+      const ab = soloNum(v("int-abono")); if (!ab) return falla("Escribe el abono que propones.", "int-abono");
+      cuerpo = `*SOLICITUD DE SEPARACIÓN CON ABONO*\nAbono propuesto: ${cop(ab)}\nPlazo para completar el pago: ${v("int-plazo")}${v("int-pago-s") ? "\nSaldo: " + v("int-pago-s") : ""}${$("int-insp-s").checked ? "\nAbono sujeto a inspección del equipo" : ""}`;
+    } else {
+      const of = soloNum(v("int-oferta")); if (!of) return falla("Escribe el valor de tu oferta.", "int-oferta");
+      cuerpo = `*OFERTA FORMAL*\nValor ofrecido: *${cop(of)}*${v("int-pago") ? "\nForma de pago: " + v("int-pago") : ""}${v("int-cierre") ? "\nCierre: " + v("int-cierre") : ""}\nVigencia de la oferta: ${v("int-vig")}${$("int-insp").checked ? "\nSujeta a inspección del equipo" : ""}${v("int-empresa") ? "\nEmpresa: " + v("int-empresa") : ""}`;
+    }
+    if (!v("int-nombre")) return falla("Escribe tu nombre.", "int-nombre");
+    if (v("int-tel").replace(/\D/g, "").length < 7) return falla("Escribe un número de celular válido para responderte.", "int-tel");
+    if (!$("int-ok").checked) return falla("Marca la autorización de datos para poder enviar.", "int-ok");
+    const texto = `Hola Nestor, desde la página de Yellow Yard:\n\n${cuerpo}\n\nEquipo: lote ${e.lote} · ${e.nombre}${e.anio ? " (" + e.anio + ")" : ""}${e.precio ? "\nPrecio publicado: " + cop(e.precio) : ""}` +
+      `\n\nNombre: ${v("int-nombre")}${v("int-doc") ? "\nCédula o NIT: " + v("int-doc") : ""}\nCelular: ${v("int-tel")}${v("int-ciudad") ? "\nCiudad: " + v("int-ciudad") : ""}${v("int-msg") ? "\nComentario: " + v("int-msg") : ""}` +
+      `\n\n👉 Ficha: ${enlaceLote(e)}`;
     const urlWA = WA + encodeURIComponent(texto);
-    const btn = document.getElementById("int-enviar"); btn.disabled = true;
-    if (FORMULARIO) { try { fetch(FORMULARIO, { method: "POST", mode: "no-cors", body: new URLSearchParams(datos) }); } catch (x) {} }
+    if (FORMULARIO) { try { fetch(FORMULARIO, { method: "POST", mode: "no-cors", body: new URLSearchParams({ tipo: modo, lote: e.lote, equipo: e.nombre, nombre: v("int-nombre"), telefono: v("int-tel"), ciudad: v("int-ciudad"), detalle: cuerpo.replace(/\*/g, ""), mensaje: v("int-msg"), pagina: location.href }) }); } catch (x) {} }
     window.open(urlWA, "_blank", "noopener");
-    const quien = datos.nombre ? ", " + esc(datos.nombre.split(" ")[0]) : "";
-    btn.disabled = false; form.reset(); form.hidden = true; listo.hidden = false;
-    listo.innerHTML = `<p>¡Gracias${quien}! Se abrió WhatsApp con tu oferta de <b>${esc(datos.oferta)}</b>. Toca <b>Enviar</b> para que me llegue.</p><p class="nota">La presento al propietario y te respondo si es aceptada o con una contraoferta.</p><a class="boton" href="${urlWA}" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a>`;
+    const quien = esc(v("int-nombre").split(" ")[0]);
+    const que = { reservar: "tu solicitud de reserva", separar: "tu solicitud de separación", oferta: "tu oferta formal" }[modo];
+    form.reset(); form.hidden = true; listo.hidden = false;
+    listo.innerHTML = `<p>¡Gracias, ${quien}! Se abrió WhatsApp con ${que}. Toca <b>Enviar</b> para que me llegue.</p><p class="nota">${esc(TXT[modo].nota)}</p><a class="boton" href="${urlWA}" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a>`;
   });
 })();
 
@@ -2205,7 +2272,7 @@ function prepararHistoria(e) {
   // recién llegados: por fecha de ingreso (la más reciente primero); si no hay fecha, por número de lote
   const fecha = e => ING[e.nombre] ? Date.parse(ING[e.nombre]) : 0;
   const nuevos = [...disp].filter(e => e.img).sort((a, b) => fecha(b) - fecha(a) || b.lote.localeCompare(a.lote)).slice(0, 10);
-  $("nv-cnuevos").innerHTML = nuevos.map(e => placa(e, esNuevo(e) ? "Nuevo" : "")).join("");
+  $("nv-cnuevos").innerHTML = nuevos.map(e => placa(e, esReservado(e) ? "Reservado" : esNuevo(e) ? "Nuevo" : "")).join("");
 
   // destacados del día: combos fijos de primero y 10 equipos al azar que cambian cada día (igual para todos ese día)
   const enNuevos = new Set(nuevos.map(e => e.lote));
@@ -2218,7 +2285,7 @@ function prepararHistoria(e) {
   const comboCard = c => { const suma = c.eq.reduce((s, e) => s + e.precio, 0);
     const txt = encodeURIComponent(`Hola Nestor, vi en Yellow Yard el combo ${c.eq.map(e => "lote " + e.lote).join(" + ")}: ${c.eq.map(e => e.nombre).join(" + ")} por ${cop(c.precio)}.\nMe gustaría recibir información sobre las condiciones y cuándo podría verlos.\nQuedo atento, gracias.\n\n👉 ${URL_CAT}`);
     return `<article class="nv-cb"><span class="k">Combo · ${c.eq.map(e => "Lote " + e.lote).join(" + ")}</span><h3>${esc(c.nombre || c.eq.map(e => e.cat).join(" + "))}</h3><div class="fts">${c.eq.slice(0, 2).map(e => `<img src="${fotoUrl(e)}" alt="${esc(e.nombre)}" loading="lazy">`).join("")}</div><div>${c.eq.map(e => esc(e.nombre)).join(" + ")}</div><div class="nv-pr">${suma > c.precio ? `<s>${cop(suma)}</s>` : ""}${cop(c.precio)}</div><a class="nv-btn" href="${WA}${txt}" target="_blank" rel="noopener">Preguntar por el combo</a></article>`; };
-  $("nv-cdest").innerHTML = combos.map(comboCard).join("") + base.slice(0, 10).map(e => placa(e, "Destacado")).join("");
+  $("nv-cdest").innerHTML = combos.map(comboCard).join("") + base.slice(0, 10).map(e => placa(e, esReservado(e) ? "Reservado" : "Destacado")).join("");
 
   // movimiento automático cada 6 s, pausa al tocar o pasar el mouse
   function carrusel(id, pid, ms = 6000) {
