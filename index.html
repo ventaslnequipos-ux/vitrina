@@ -2264,7 +2264,10 @@ function prepararHistoria(e) {
     vh.addEventListener("ended", () => pon((k + 1) % V.length));
     // si el celular no deja reproducir el video solo (ahorro de batería, navegador de WhatsApp o Instagram), se muestra la versión animada, que siempre corre
     let anim = null;
-    const animar = () => { if (anim || vh.classList.contains("on")) return; anim = document.createElement("img"); anim.className = "nv-anim"; anim.alt = ""; anim.setAttribute("aria-hidden", "true"); anim.src = "video/patio-puerto-anim.webp"; vh.insertAdjacentElement("afterend", anim); };
+    const animar = () => { if (anim || vh.classList.contains("on")) return; anim = document.createElement("img"); anim.className = "nv-anim"; anim.alt = ""; anim.setAttribute("aria-hidden", "true"); const ua = navigator.userAgent, safari = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || (/Safari/.test(ua) && !/Chrome|CriOS|FxiOS|Android/.test(ua));
+      // en iPhone y Safari el mismo video corre como imagen a su velocidad normal; en los demás, la versión animada
+      anim.onerror = () => { if (!/\.webp$/.test(anim.src)) anim.src = "video/patio-puerto-anim.webp"; };
+      anim.src = safari ? V[0] : "video/patio-puerto-anim.webp"; vh.insertAdjacentElement("afterend", anim); };
     vh.addEventListener("playing", () => { if (anim) { anim.remove(); anim = null; } });
     if (quieto) { vh.removeAttribute("autoplay"); vh.pause(); }
     else {
