@@ -866,6 +866,8 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 .int-expl{margin:0;font-size:14.5px;color:var(--hueso);background:#1c1a16;border-left:3px solid var(--ama);padding:8px 10px}
 .int-aviso{color:var(--ama);font-weight:600}
 .int-g{display:flex;flex-direction:column;gap:12px}
+.int-of{border:1px solid #4a3a14;background:#17140d;padding:12px}
+.int-sub{margin:0;font:800 18px var(--rotulo);text-transform:uppercase;color:var(--ama)}
 .int-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:440px){.int-2{grid-template-columns:1fr}}
 .interes label.int-chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;font-size:13.5px;color:var(--gris)}
@@ -1141,10 +1143,11 @@ body.modo-aliado .nv-solo-nestor, body.modo-cliente .nv-solo-nestor{display:none
       <label>Cómo pagarías el saldo<select id="int-pago-s"><option value="">Seleccionar…</option><option>De contado</option><option>Crédito o leasing</option><option>Permuta + dinero</option><option>Por definir</option></select></label></div>
       <label class="int-chk"><input type="checkbox" id="int-insp-s"><span>Quiero que el abono quede sujeto a inspección del equipo</span></label>
     </div>
-    <div class="int-g" data-m="oferta">
-      <label><span>Tu oferta (COP) <span class="req">*</span></span><input id="int-oferta" class="monto" inputmode="numeric" autocomplete="off" placeholder="$ 0"></label>
-      <div class="int-2"><label>Forma de pago<select id="int-pago"><option value="">Seleccionar…</option><option>De contado</option><option>Crédito o leasing</option><option>Permuta + dinero</option><option>Por definir</option></select></label>
-      <label>Cuándo cerrarías<select id="int-cierre"><option value="">Seleccionar…</option><option>Esta semana</option><option>En 15 días</option><option>En 30 días</option><option>Por definir</option></select></label></div>
+    <div class="int-g int-of">
+      <p class="int-sub">Tu oferta formal <span class="req">*</span></p>
+      <label><span id="int-of-lab">Valor que ofreces (COP) <span class="req">*</span></span><input id="int-oferta" class="monto" inputmode="numeric" autocomplete="off" placeholder="$ 0"></label>
+      <div class="int-2"><label><span>Forma de pago <span class="req">*</span></span><select id="int-pago"><option value="">Seleccionar…</option><option>De contado</option><option>Crédito o leasing</option><option>Permuta + dinero</option><option>Por definir</option></select></label>
+      <label><span>Cuándo cerrarías <span class="req">*</span></span><select id="int-cierre"><option value="">Seleccionar…</option><option>Esta semana</option><option>En 15 días</option><option>En 30 días</option><option>Por definir</option></select></label></div>
       <div class="int-2"><label>Mi oferta vale por<select id="int-vig"><option>3 días</option><option selected>5 días</option><option>8 días</option></select></label>
       <label>Empresa (opcional)<input id="int-empresa" autocomplete="organization"></label></div>
       <label class="int-chk"><input type="checkbox" id="int-insp"><span>Mi oferta está sujeta a inspección del equipo</span></label>
@@ -1580,15 +1583,15 @@ const FORMULARIO = "";
   const hoyISO = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Bogota" });
   const fechaLarga = iso => { if (!iso) return ""; const d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" }); };
   const TXT = {
-    reservar: { tit: "Reservar 48 horas", expl: "Te guardo el equipo 48 horas sin costo para que vengas a verlo. Si llega otro interesado, te aviso primero.", nota: "Te confirmo la reserva por WhatsApp. Si no puedes venir, me avisas y la liberamos.", btn: "Enviar solicitud de reserva" },
-    separar: { tit: "Separar con abono", expl: "Para cuando ya decidiste y necesitas unos días para el pago. El abono se descuenta del precio y se paga al propietario contra un documento firmado.", nota: "No consignes nada todavía: primero te envío el documento de separación para firmar.", btn: "Enviar solicitud de separación" },
+    reservar: { tit: "Reservar 48 horas", expl: "Te guardo el equipo 48 horas sin costo para que vengas a verlo, junto con tu oferta formal. Si llega otro interesado, te aviso primero.", nota: "Te confirmo la reserva por WhatsApp. Si no puedes venir, me avisas y la liberamos.", btn: "Enviar solicitud de reserva" },
+    separar: { tit: "Separar con abono", expl: "Para cuando ya decidiste y necesitas unos días para el pago. Envías tu oferta formal y el abono; el abono se descuenta del precio y se paga al propietario contra un documento firmado.", nota: "No consignes nada todavía: primero te envío el documento de separación para firmar.", btn: "Enviar solicitud de separación" },
     oferta: { tit: "Oferta formal", expl: "Propón tu precio y condiciones. La presento al propietario y te respondo si es aceptada o con una contraoferta.", nota: "Una oferta no es una compra: nada queda en firme hasta que ambas partes firmen.", btn: "Enviar oferta" }
   };
   let modo = "reservar", actual = null;
   function verModo(m) {
     modo = m;
     dlg.querySelectorAll("[data-im]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.im === m)));
-    form.querySelectorAll(".int-g").forEach(g => g.hidden = g.dataset.m !== m);
+    form.querySelectorAll(".int-g[data-m]").forEach(g => g.hidden = g.dataset.m !== m);
     $("int-expl").textContent = TXT[m].expl; $("int-nota").textContent = TXT[m].nota; $("int-enviar").textContent = TXT[m].btn;
     if (actual) $("int-titulo").textContent = `${TXT[m].tit}: ${actual.nombre}`;
     err.hidden = true;
@@ -1598,12 +1601,13 @@ const FORMULARIO = "";
     const b = ev.target.closest(".interesa"); if (!b) return;
     actual = LOTES.find(z => z.lote === b.dataset.lote); if (!actual) return;
     const fijo = esFijo(actual);
-    dlg.querySelector('[data-im="oferta"]').hidden = fijo;
+    const io = $("int-oferta"); io.readOnly = fijo; io.value = fijo && actual.precio ? cop(actual.precio) : "";
+    $("int-of-lab").innerHTML = fijo ? "Precio fijo (COP)" : 'Valor que ofreces (COP) <span class="req">*</span>';
     $("int-lote").textContent = `Lote ${actual.lote} · ${actual.cat}`;
     $("int-ref").innerHTML = (actual.precio ? `Precio publicado: <b>${cop(actual.precio)}</b>` : "Precio a convenir") + (esReservado(actual) ? `<br><span class="int-aviso">Reservado hasta el ${esc(fechaLarga(RESV[actual.lote]))}. Puedes anotarte de siguiente.</span>` : "");
     $("int-fecha").min = hoyISO();
     form.hidden = false; listo.hidden = true;
-    verModo(b.dataset.modo === "oferta" && !fijo ? "oferta" : b.dataset.modo === "separar" ? "separar" : "reservar");
+    verModo(b.dataset.modo === "oferta" ? "oferta" : b.dataset.modo === "separar" ? "separar" : "reservar");
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   });
   $("int-cerrar").onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute("open");
@@ -1618,14 +1622,16 @@ const FORMULARIO = "";
     let cuerpo = "";
     if (modo === "reservar") {
       if (!v("int-fecha")) return falla("Escoge el día en que vendrías a ver el equipo.", "int-fecha");
-      cuerpo = `*SOLICITUD DE RESERVA (48 horas, sin costo)*\nVisita: ${fechaLarga(v("int-fecha"))}${v("int-hora") ? " · " + v("int-hora") : ""}`;
+      cuerpo = `*SOLICITUD DE RESERVA (48 horas, sin costo)*\nVisita: ${fechaLarga(v("int-fecha"))}${v("int-hora") ? " · " + v("int-hora") : ""}\n\n`;
     } else if (modo === "separar") {
       const ab = soloNum(v("int-abono")); if (!ab) return falla("Escribe el abono que propones.", "int-abono");
-      cuerpo = `*SOLICITUD DE SEPARACIÓN CON ABONO*\nAbono propuesto: ${cop(ab)}\nPlazo para completar el pago: ${v("int-plazo")}${v("int-pago-s") ? "\nSaldo: " + v("int-pago-s") : ""}${$("int-insp-s").checked ? "\nAbono sujeto a inspección del equipo" : ""}`;
-    } else {
-      const of = soloNum(v("int-oferta")); if (!of) return falla("Escribe el valor de tu oferta.", "int-oferta");
-      cuerpo = `*OFERTA FORMAL*\nValor ofrecido: *${cop(of)}*${v("int-pago") ? "\nForma de pago: " + v("int-pago") : ""}${v("int-cierre") ? "\nCierre: " + v("int-cierre") : ""}\nVigencia de la oferta: ${v("int-vig")}${$("int-insp").checked ? "\nSujeta a inspección del equipo" : ""}${v("int-empresa") ? "\nEmpresa: " + v("int-empresa") : ""}`;
+      cuerpo = `*SOLICITUD DE SEPARACIÓN CON ABONO*\nAbono propuesto: ${cop(ab)}\nPlazo para completar el pago: ${v("int-plazo")}${v("int-pago-s") ? "\nSaldo: " + v("int-pago-s") : ""}${$("int-insp-s").checked ? "\nAbono sujeto a inspección del equipo" : ""}\n\n`;
     }
+    // la oferta formal va siempre, también al reservar o separar
+    const of = soloNum(v("int-oferta")); if (!of) return falla("Escribe el valor de tu oferta formal.", "int-oferta");
+    if (!v("int-pago")) return falla("Escoge la forma de pago de tu oferta.", "int-pago");
+    if (!v("int-cierre")) return falla("Dinos cuándo cerrarías el negocio.", "int-cierre");
+    cuerpo += `*OFERTA FORMAL*\nValor ofrecido: *${cop(of)}*${esFijo(e) ? " (precio fijo)" : ""}\nForma de pago: ${v("int-pago")}\nCierre: ${v("int-cierre")}\nVigencia de la oferta: ${v("int-vig")}${$("int-insp").checked ? "\nSujeta a inspección del equipo" : ""}${v("int-empresa") ? "\nEmpresa: " + v("int-empresa") : ""}`;
     if (!v("int-nombre")) return falla("Escribe tu nombre.", "int-nombre");
     if (v("int-tel").replace(/\D/g, "").length < 7) return falla("Escribe un número de celular válido para responderte.", "int-tel");
     if (!$("int-ok").checked) return falla("Marca la autorización de datos para poder enviar.", "int-ok");
@@ -1636,7 +1642,7 @@ const FORMULARIO = "";
     if (FORMULARIO) { try { fetch(FORMULARIO, { method: "POST", mode: "no-cors", body: new URLSearchParams({ tipo: modo, lote: e.lote, equipo: e.nombre, nombre: v("int-nombre"), telefono: v("int-tel"), ciudad: v("int-ciudad"), detalle: cuerpo.replace(/\*/g, ""), mensaje: v("int-msg"), pagina: location.href }) }); } catch (x) {} }
     window.open(urlWA, "_blank", "noopener");
     const quien = esc(v("int-nombre").split(" ")[0]);
-    const que = { reservar: "tu solicitud de reserva", separar: "tu solicitud de separación", oferta: "tu oferta formal" }[modo];
+    const que = { reservar: "tu solicitud de reserva y tu oferta formal", separar: "tu solicitud de separación y tu oferta formal", oferta: "tu oferta formal" }[modo];
     form.reset(); form.hidden = true; listo.hidden = false;
     listo.innerHTML = `<p>¡Gracias, ${quien}! Se abrió WhatsApp con ${que}. Toca <b>Enviar</b> para que me llegue.</p><p class="nota">${esc(TXT[modo].nota)}</p><a class="boton" href="${urlWA}" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a>`;
   });
