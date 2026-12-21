@@ -853,6 +853,10 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 .nv-cattop h2{margin:0;font-family:var(--rotulo);font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1;text-transform:uppercase;color:#fff}
 .nv-cattop p{margin:4px 0 0;color:var(--gris)}
 .lotes .destacado{display:none!important}
+.nv-vista[hidden]{display:none!important}
+.nv-hero>video::-webkit-media-controls,.vfondo::-webkit-media-controls{display:none!important}
+.nv-hero>video::-webkit-media-controls-start-playback-button,.vfondo::-webkit-media-controls-start-playback-button,.nv-hero>video::-webkit-media-controls-panel,.vfondo::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0}
+.nv-hero>video,.vfondo{pointer-events:none}
 
 .nv-wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:46;display:flex;align-items:center;gap:10px;text-decoration:none}
 .nv-wa .bur{width:60px;height:60px;border-radius:50%;background:#1fae5b;display:flex;align-items:center;justify-content:center;border:3px solid var(--ama);box-shadow:0 6px 18px rgba(0,0,0,.45)}
@@ -2246,10 +2250,15 @@ function prepararHistoria(e) {
   if (vh) {
     const hd = innerWidth >= 900, ahorro = navigator.connection && navigator.connection.saveData;
     const V = [{ src: hd ? "video/patio-puerto-1080.mp4" : "video/patio-puerto-540.mp4", poster: "video/patio-puerto.jpg" }, { src: hd ? "video/patio-dron-720.mp4" : "video/patio-dron.mp4", poster: "video/patio-dron.jpg" }];
-    let k = 0; const pon = i => { k = i; vh.poster = V[i].poster; vh.src = V[i].src; vh.play().catch(() => {}); };
+    vh.muted = true; vh.defaultMuted = true; vh.setAttribute("muted", ""); vh.setAttribute("playsinline", ""); vh.setAttribute("webkit-playsinline", ""); vh.controls = false;
+    let k = 0; const pon = i => { k = i; vh.poster = V[i].poster; vh.src = V[i].src; vh.load(); vh.play().catch(() => {}); };
     vh.addEventListener("ended", () => pon((k + 1) % V.length));
-    if (quieto || ahorro) { vh.removeAttribute("autoplay"); vh.poster = V[0].poster; } else pon(0);
+    if (quieto) { vh.removeAttribute("autoplay"); vh.poster = V[0].poster; } else pon(ahorro ? 0 : 0);
   }
+  // si el celular bloqueó la reproducción automática (ahorro de batería), arranca los videos al primer toque o desplazamiento
+  const arrancar = () => document.querySelectorAll("video.vfondo, #nv-vhero").forEach(v => { v.muted = true; if (v.src && v.paused && !quieto) v.play().catch(() => {}); });
+  ["touchstart", "pointerdown", "scroll", "keydown"].forEach(ev => addEventListener(ev, arrancar, { once: true, passive: true }));
+  addEventListener("pageshow", arrancar);
 
   // vistas: inicio, todo el patio, vender y preguntas frecuentes
   const VISTAS = { inicio: $("inicio"), patio: $("patio"), vender: $("vender"), preguntas: $("preguntas") };
