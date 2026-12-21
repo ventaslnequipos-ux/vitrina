@@ -953,7 +953,7 @@ body.modo-aliado .nv-solo-nestor, body.modo-cliente .nv-solo-nestor{display:none
       <div class="pf-grupo pf-extra pf-precio"><div class="pf-tit">Precio</div>
         <div class="valores"><span>Desde <b id="p-min-t"></b></span><span>Hasta <b id="p-max-t"></b></span></div>
         <div class="doble"><div class="riel"></div><div class="tramo" id="p-tramo"></div>
-          <input type="range" id="p-min" aria-label="Precio mínimo"><input type="range" id="p-max" aria-label="Precio máximo"></div>
+          <input type="range" id="p-min" aria-label="Precio mínimo" autocomplete="off"><input type="range" id="p-max" aria-label="Precio máximo" autocomplete="off"></div>
       </div>
       <div class="pf-grupo pf-extra"><div class="pf-tit">Año</div><div class="pf-chips" id="g-anio"></div></div>
       <div class="pf-grupo pf-extra"><div class="pf-tit">Horas o kilómetros</div><div class="pf-chips" id="g-uso"></div></div>
@@ -961,7 +961,7 @@ body.modo-aliado .nv-solo-nestor, body.modo-cliente .nv-solo-nestor{display:none
       <div class="pf-grupo pf-extra"><div class="pf-tit">Ordenar</div>
       <div class="orden">
         <label for="orden" class="sr-only">Ordenar por</label>
-        <select id="orden">
+        <select id="orden" autocomplete="off">
           <option value="catalogo">Orden del patio</option>
           <option value="precio-desc">Precio: mayor a menor</option>
           <option value="precio-asc">Precio: menor a mayor</option>
@@ -2242,7 +2242,9 @@ function prepararHistoria(e) {
   const FOTO = { "Excavación": "56", "Vehículos": "40", "Compactación": "24", "Bulldozers": "26", "Motoniveladoras": "57", "Cargadores": "43", "Minicargadores": "55", "Elevación": "01", "Estabilización": "14" };
   const fotoTipo = t => { const e = disp.find(x => x.lote === FOTO[t] && x.img) || disp.find(x => x.tipo === t && x.img); return e ? fotoUrl(e) : ""; };
   $("nv-gtipos").innerHTML = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a]).map(t => `<a class="nv-tp" href="#patio" data-nv-tipo="${esc(t)}">${fotoTipo(t) ? `<img src="${fotoTipo(t)}" alt="" loading="lazy">` : ""}<span class="n">${cuenta[t]}</span><span class="nom">${esc(t)}<small>${esc(DESC[t] || "")}</small></span></a>`).join("");
-  document.addEventListener("click", ev => { const a = ev.target.closest("[data-nv-tipo]"); if (!a) return; limpiar(); F.tipo = a.dataset.nvTipo; pintar(); });
+  let nvConservar = false;
+  const patioLimpio = () => { limpiar(); orden.value = "catalogo"; document.getElementById("pf-q").value = ""; pintar(); };
+  document.addEventListener("click", ev => { const a = ev.target.closest("[data-nv-tipo]"); if (!a) return; nvConservar = true; limpiar(); F.tipo = a.dataset.nvTipo; pintar(); });
   const fb = disp.find(e => e.lote === "26" && e.img) || disp.find(e => e.img); if (fb) $("nv-fbanda").src = fotoUrl(fb);
 
   // video de portada: puerto y luego dron, uno detrás del otro
@@ -2267,6 +2269,8 @@ function prepararHistoria(e) {
   function ruta() {
     const v = cual();
     Object.entries(VISTAS).forEach(([n, el]) => { if (el) el.hidden = n !== v; });
+    // «Ver todo el patio» siempre abre con todos los equipos y sin filtros (al entrar y al recargar); un tipo de equipo tocado en la portada sí se conserva
+    if (v === "patio" && v !== antes && location.hash === "#patio") { if (!nvConservar) patioLimpio(); nvConservar = false; }
     if (v !== antes && v !== "inicio") scrollTo(0, 0);
     if (v === "inicio" && location.hash && location.hash !== "#inicio") { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView(), 30); }
     if (v === "inicio" && antes && antes !== "inicio" && (!location.hash || location.hash === "#inicio")) scrollTo(0, 0);
@@ -2274,7 +2278,7 @@ function prepararHistoria(e) {
   }
   addEventListener("hashchange", ruta); ruta();
   // botones del patio que llevan a la lista (ver combo, equipos similares): abrir la vista del patio
-  document.addEventListener("click", ev => { if (ev.target.closest("[data-ver-combo],[data-similar]") && cual() !== "patio") location.hash = "#patio"; }, true);
+  document.addEventListener("click", ev => { if (ev.target.closest("[data-ver-combo],[data-similar]") && cual() !== "patio") { nvConservar = true; location.hash = "#patio"; } }, true);
 
   // asistente para vender
   const W = { paso: 0, tipo: "", marca: "", modelo: "", anio: "", uso: "", estado: "", ciudad: "", precio: "", nombre: "", cel: "", ok: false };
