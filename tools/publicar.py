@@ -16,7 +16,8 @@ Pasos (los corre la tarea "Publicar Yellow Yard"):
 Reglas:
   - Sale en la página todo equipo con "Publicado en la web" marcado y estado distinto de "Retirado".
   - El número de lote es el del control y no cambia aunque se quiten equipos.
-  - Estado "Vendido" -> VENDIDOS (sello, sin precio, al final). Cualquier otro estado -> disponible.
+  - Estado "Vendido" -> VENDIDOS (sello, sin precio, al final). Estado "Reservado" -> RESERVADOS (lote: fecha límite, campo
+    reserva_hasta; sin fecha, 48 horas). Cualquier otro estado -> disponible.
   - Fotos: la primera foto del banco es la principal. Solo salen las que no están marcadas
     "Solo interno" (campo publica = false). Llevan marca de agua y máximo 1100 px.
   - Videos: se copian tal cual (máximo 20 MB, el límite del banco).
@@ -121,7 +122,8 @@ def generar(a):
     mapa = cargar_mapa(a.site)
     os.makedirs(os.path.join(a.site, "img"), exist_ok=True)
     os.makedirs(os.path.join(a.site, "vid"), exist_ok=True)
-    informe = {"publicados": 0, "vendidos": [], "fotos_nuevas": 0, "videos_nuevos": 0, "sin_archivo": [], "specs_sembrar": {}, "avisos": []}
+    reservados = {}
+    informe = {"publicados": 0, "vendidos": [], "reservados": [], "fotos_nuevas": 0, "videos_nuevos": 0, "sin_archivo": [], "specs_sembrar": {}, "avisos": []}
     filas = sorted([r for r in leer_db(a.db) if publicable(r)], key=lambda r: num(r.get("lote")))
     vistos, equipos, vendidos, ingresos = set(), [], {}, {}
     for r in filas:
@@ -169,6 +171,13 @@ def generar(a):
         if r.get("estado") == "Vendido":
             vendidos[e["nombre"]] = r.get("fecha_venta") or r.get("web_vendido") or ""
             informe["vendidos"].append(r["_id"])
+        elif r.get("estado") == "Reservado":
+            # Reservado: chapa "Reservado hasta …" en la página; sin fecha en el control, 48 horas desde hoy
+            hasta = (r.get("reserva_hasta") or "").strip()[:10]
+            if not hasta:
+                hasta = str(datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5))).date() + datetime.timedelta(days=2))
+            reservados[l] = hasta
+            informe["reservados"].append(r["_id"])
         ing = r.get("fecha_ingreso") or viejo["INGRESOS"].get(e["nombre"]) or ""
         if ing:
             ingresos[e["nombre"]] = ing
@@ -219,6 +228,8 @@ def generar(a):
     lineas.append("const VENDIDOS = {")
     lineas += [f"  {js(k)}: {js(v)}," for k, v in vendidos.items()]
     lineas.append("};")
+    lineas.append('// Equipos reservados: lote y fecha hasta la que se guardan (estado "Reservado" en el control). Pasada la fecha, la página los muestra disponibles.')
+    lineas.append(f"const RESERVADOS = {js(reservados)};")
     lineas.append('// Precio anterior de los equipos que bajaron de precio (se muestra tachado 30 días). Lo calcula publicar.py.')
     lineas.append(f"const PRECIO_ANTES = {js(antes)};")
     lineas.append('// Combos: varios lotes juntos con precio especial. Se arman en el control privado (campo combo).')

@@ -203,12 +203,12 @@ function pintarLista() {
     ${l.map(r => `<tr data-id="${esc(r._id)}" tabindex="0"><td class="num" style="text-align:left">${esc(r.lote)}</td><td>${img(r)}</td>
       <td><div class="nom">${esc(r.nombre)}</div><div class="sub">${esc(r.cat)}${r.anio ? " · " + esc(r.anio) : ""}</div></td>
       <td>${prop(r)}${r.prop_tipo ? `<div class="sub">${esc(r.prop_tipo)}</div>` : ""}</td>
-      <td><span class="pill ${clase(r.estado)}">${esc(r.estado || "Sin estado")}</span></td>
+      <td><span class="pill ${clase(r.estado)}">${esc(r.estado === "Reservado" && r.reserva_hasta ? "Reservado hasta " + r.reserva_hasta : r.estado || "Sin estado")}</span></td>
       <td class="num">${cop(num(r.precio_publicado))}</td><td class="num">${cop(comision(r))}</td><td class="num">${(r.media || []).length}</td></tr>`).join("")}
     </tbody></table></div>
     <div class="tarjetas">${l.map(r => `<button type="button" class="tar" data-id="${esc(r._id)}">${img(r)}<div style="min-width:0">
       <div class="sub">Lote ${esc(r.lote)} · ${esc(r.cat)}</div><div class="nom">${esc(r.nombre)}</div>
-      <div class="fila"><span class="pill ${clase(r.estado)}">${esc(r.estado || "Sin estado")}</span><span class="sub">${cop(num(r.precio_publicado))}</span></div>
+      <div class="fila"><span class="pill ${clase(r.estado)}">${esc(r.estado === "Reservado" && r.reserva_hasta ? "Reservado hasta " + r.reserva_hasta : r.estado || "Sin estado")}</span><span class="sub">${cop(num(r.precio_publicado))}</span></div>
       <div class="sub">${prop(r)}</div></div></button>`).join("")}</div>`;
 }
 document.addEventListener("click", ev => {
@@ -229,7 +229,7 @@ const SECCIONES = [
     ["prop_tipo", "Tipo de propiedad", "select", ["", "Propio", "Tercero"]], ["prop_acuerdo", "Acuerdo de corretaje firmado", "select", ["", "Sí", "No", "En trámite"]]]],
   ["Precios y comisión", [["precio_publicado", "Precio publicado", "money"], ["precio_propietario", "Precio que pide el propietario (neto)", "money"],
     ["precio_minimo", "Precio mínimo aceptado", "money"], ["comision_pct", "Comisión pactada (%)", "number"]]],
-  ["Disponibilidad", [["estado", "Estado", "select", ["", ...ESTADOS]], ["fecha_ingreso", "Fecha de ingreso", "date"],
+  ["Disponibilidad", [["estado", "Estado", "select", ["", ...ESTADOS]], ["reserva_hasta", "Reservado hasta (si está Reservado; vacío = 48 horas)", "date"], ["fecha_ingreso", "Fecha de ingreso", "date"],
     ["ultima_verificacion", "Última verificación en patio", "date"], ["comprador", "Comprador (si se vendió o reservó)", "text"], ["fecha_venta", "Fecha de venta", "date"],
     ["web", "Publicado en la web", "check"], ["marketplace", "Publicado en Marketplace", "check"]]],
   ["Documentos y estado mecánico", [["docs_estado", "Documentos", "select", ["", "Completos", "Pendientes", "Por revisar"]],
