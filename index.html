@@ -2221,14 +2221,14 @@ function prepararHistoria(e) {
   $("nv-cdest").innerHTML = combos.map(comboCard).join("") + base.slice(0, 10).map(e => placa(e, "Destacado")).join("");
 
   // movimiento automático cada 6 s, pausa al tocar o pasar el mouse
-  function carrusel(id, pid) {
+  function carrusel(id, pid, ms = 6000) {
     const c = $(id), pts = $(pid); let pausa = false, t;
     const items = () => [...c.children];
     const actual = () => { const x = c.scrollLeft; let k = 0; items().forEach((el, i) => { if (el.offsetLeft - c.offsetLeft <= x + 5) k = i; }); return k; };
     const ir = i => { const it = items(); if (!it.length) return; const fin = c.scrollLeft + c.clientWidth >= c.scrollWidth - 8; const n = fin && i > actual() ? 0 : (i + it.length) % it.length; c.scrollTo({ left: it[n].offsetLeft - c.offsetLeft, behavior: quieto ? "auto" : "smooth" }); };
     const marca = () => { const k = actual(); pts.innerHTML = items().map((_, i) => `<i class="${i === k ? "on" : ""}"></i>`).join(""); };
     c.addEventListener("scroll", () => { clearTimeout(c._m); c._m = setTimeout(marca, 120); }, { passive: true }); marca();
-    const prog = () => { clearTimeout(t); if (quieto) return; t = setTimeout(function paso() { if (pausa || document.hidden || c.offsetParent === null) { t = setTimeout(paso, 800); return; } ir(actual() + 1); prog(); }, 6000); };
+    const prog = () => { clearTimeout(t); if (quieto) return; t = setTimeout(function paso() { if (pausa || document.hidden || c.offsetParent === null) { t = setTimeout(paso, 800); return; } ir(actual() + 1); prog(); }, ms); };
     ["mouseenter", "focusin", "touchstart"].forEach(ev => c.addEventListener(ev, () => pausa = true, { passive: true }));
     ["mouseleave", "focusout"].forEach(ev => c.addEventListener(ev, () => pausa = false));
     c.addEventListener("touchend", () => setTimeout(() => pausa = false, 4000), { passive: true });
@@ -2237,7 +2237,7 @@ function prepararHistoria(e) {
     prog();
   }
   document.addEventListener("click", ev => { const a = ev.target.closest(".nv-pl[data-ficha]"); if (a && !ev.target.closest("[data-consulta]") && !VISIBLES.some(e => e.lote === a.dataset.ficha)) limpiar(); }, true);
-  carrusel("nv-cnuevos", "nv-pnuevos"); carrusel("nv-cdest", "nv-pdest");
+  carrusel("nv-cnuevos", "nv-pnuevos"); carrusel("nv-cdest", "nv-pdest", 4000);
   document.querySelectorAll("[data-nvc]").forEach(b => b.onclick = () => $(b.dataset.nvc)._ir(+b.dataset.d));
 
   // tipos de equipo
