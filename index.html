@@ -749,6 +749,7 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 .nv-hero{background:#0d0d0d url(video/patio-puerto.jpg) center/cover no-repeat}
 .nv-hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
 .nv-hero>video.on{opacity:1}
+.nv-hero>img.nv-anim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vfondo:not(.listo){opacity:0!important}
 .nv-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.1),rgba(13,13,13,.35) 45%,rgba(13,13,13,.97))}
 .nv-hero .wrap{position:relative;z-index:1;padding-bottom:56px;width:100%}
@@ -2261,8 +2262,16 @@ function prepararHistoria(e) {
     vh.addEventListener("playing", ver);
     let k = 0; const pon = i => { k = i; vh.src = V[i]; vh.play().catch(() => {}); };
     vh.addEventListener("ended", () => pon((k + 1) % V.length));
+    // si el celular no deja reproducir el video solo (ahorro de batería, navegador de WhatsApp o Instagram), se muestra la versión animada, que siempre corre
+    let anim = null;
+    const animar = () => { if (anim || vh.classList.contains("on")) return; anim = document.createElement("img"); anim.className = "nv-anim"; anim.alt = ""; anim.setAttribute("aria-hidden", "true"); anim.src = "video/patio-puerto-anim.webp"; vh.insertAdjacentElement("afterend", anim); };
+    vh.addEventListener("playing", () => { if (anim) { anim.remove(); anim = null; } });
     if (quieto) { vh.removeAttribute("autoplay"); vh.pause(); }
-    else { if (!vh.paused && vh.readyState > 2) ver(); vh.play().catch(() => {}); }
+    else {
+      if (!vh.paused && vh.readyState > 2) ver();
+      const p = vh.play(); if (p && p.catch) p.catch(e => { if (e && e.name === "NotAllowedError") animar(); });
+      setTimeout(() => { if (vh.paused) animar(); }, 1200);
+    }
   }
   // si el celular bloqueó la reproducción automática (ahorro de batería), arranca los videos al primer toque o desplazamiento
   const arrancar = () => document.querySelectorAll("video.vfondo, #nv-vhero").forEach(v => { v.muted = true; if ((v.currentSrc || v.src) && v.paused && !quieto) v.play().catch(() => {}); });
