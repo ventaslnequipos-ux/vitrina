@@ -1,16 +1,16 @@
 // Generado desde el control privado de Yellow Yard (tools/publicar.py en la rama fuente). No editar a mano.
 const EQUIPOS = [
-  { lote: "01", img: "img/dieci2.jpg", tipo: "Elevación", cat: "Manipulador telescópico rotativo", nombre: "Dieci Pegasus 38.16", anio: 2018, uso: "6.000 h", precio: 200000000,
+  { lote: "01", img: "img/dieci2.jpg", tipo: "Elevación", cat: "Manipulador telescópico rotativo", nombre: "Dieci Pegasus 38.16", anio: 2018, uso: "6.000 h", precio: 200000000, fotos: ["img/l01-a33400a6.jpg", "img/l01-4b160bc6.jpg", "img/l01-0e4274c4.jpg"],
     specs: [["Capacidad máx.", "3.800 kg"], ["Altura de elevación", "15,7 m"], ["Giro de torreta", "400°"], ["Tracción", "4x4"]] },
-  { lote: "02", img: "img/mg120_a.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 120G (2007)", anio: 2007, uso: "12.000 h", precio: 270000000,
+  { lote: "02", img: "img/l02-4dc3fcaf.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 120G (2007)", anio: 2007, uso: "12.000 h", precio: 270000000, fotos: ["img/l02-09d50cee.jpg", "img/l02-180411f9.jpg", "img/l02-cca8b0f0.jpg"],
     specs: [["Motor", "Caterpillar 3304"], ["Potencia", "125 hp"], ["Peso operativo", "11.500 kg aprox."], ["Transmisión", "6 avance / 6 reversa"]] },
   { lote: "03", img: "img/mg140.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 12G (140G)", anio: 1989, uso: "30.000 h", precio: 220000000, fotos: ["img/l03-eb3ff0fc.jpg"],
     specs: [["Motor", "Caterpillar 3306"], ["Potencia", "135 hp"], ["Hoja", "12 pies (3,66 m)"], ["Eje trasero", "Tándem"]] },
-  { lote: "04", img: "img/cp433.jpg", tipo: "Compactación", cat: "Vibrocompactador", nombre: "Caterpillar CP-433C", anio: 2003, uso: "7.000 h", precio: 145000000,
+  { lote: "04", img: "img/cp433.jpg", tipo: "Compactación", cat: "Vibrocompactador", nombre: "Caterpillar CP-433C", anio: 2003, uso: "7.000 h", precio: 145000000, fotos: ["img/l04-c90c75d7.jpg", "img/l04-536b7250.jpg", "img/l04-d5f52ec9.jpg", "img/l04-e73ff6e9.jpg"],
     specs: [["Motor", "Caterpillar 3054T"], ["Potencia", "105 hp"], ["Peso operativo", "6.900 kg aprox."], ["Ancho de tambor", "1,68 m"]] },
   { lote: "05", img: "img/jcb.jpg", tipo: "Excavación", cat: "Retroexcavadora cargadora", nombre: "JCB 3CX", anio: 2020, uso: "7.000 h", precio: 280000000,
     specs: [["Configuración", "Pala + retro"], ["Cabina", "Cerrada"]] },
-  { lote: "06", img: "img/doosan.jpg", tipo: "Excavación", cat: "Miniexcavadora", nombre: "Doosan DX35Z", anio: 2021, uso: "3.800 h", precio: 149900000,
+  { lote: "06", img: "img/doosan.jpg", tipo: "Excavación", cat: "Miniexcavadora", nombre: "Doosan DX35Z", anio: 2021, uso: "3.800 h", precio: 149900000, fotos: ["img/l06-8fec0996.jpg", "img/l06-25020fac.jpg", "img/l06-99c0b6dc.jpg", "img/l06-0723bcd6.jpg"],
     specs: [["Motor", "Yanmar 3TNV88"], ["Peso operativo", "3.660 kg aprox."], ["Prof. de excavación", "3,0 m"], ["Giro de cola", "Cero"]] },
   { lote: "07", img: "img/hitachi.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Hitachi Zaxis 130LC", anio: 2013, uso: "12.000 h", precio: 290000000,
     specs: [["Peso operativo", "13 t aprox."], ["Prof. de excavación", "5,5 m aprox."], ["Cucharón", "0,5 m³ aprox."], ["Tren de rodaje", "Largo (LC)"]] },
@@ -163,6 +163,8 @@ const VENDIDOS = {
   "Stone PD-54 (3 t)": "2026-12-03",
   "Bobcat 853": "2026-12-03",
 };
+// Equipos reservados: lote y fecha hasta la que se guardan (estado "Reservado" en el control). Pasada la fecha, la página los muestra disponibles.
+const RESERVADOS = {};
 // Precio anterior de los equipos que bajaron de precio (se muestra tachado 30 días). Lo calcula publicar.py.
 const PRECIO_ANTES = {};
 // Combos: varios lotes juntos con precio especial. Se arman en el control privado (campo combo).
