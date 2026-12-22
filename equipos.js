@@ -112,6 +112,8 @@ const EQUIPOS = [
     specs: [["Estado", "Perfecto estado mecánico y físico"], ["Cabina", "Cerrada"], ["Ripper trasero", "Sí"], ["Eje trasero", "Tándem"]] },
   { lote: "58", img: "img/l58-be91114d.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Doosan DX140LCA", anio: 2022, uso: "8.000 h", precio: 450000000, fotos: ["img/l58-f30ce9a2.jpg", "img/l58-442148f7.jpg"],
     specs: [["Sistema", "Mecánico, nada electrónico"], ["Cabina", "Cerrada"]] },
+  { lote: "59", img: "img/l59-34894850.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Caterpillar 320D", anio: 2014, uso: "23.047 h", precio: 0, fotos: ["img/l59-6abb4192.jpg", "img/l59-a546e860.jpg", "img/l59-cf972020.jpg", "img/l59-4976713e.jpg", "img/l59-1b301c3e.jpg"],
+    specs: [["Cabina", "Cerrada"], ["Horómetro", "23.047 h (foto en la galería)"]] },
 ];
 // Fecha de ingreso al catálogo: la etiqueta "Nuevo ingreso" se muestra 15 días y luego se quita sola.
 const INGRESOS = {
@@ -155,6 +157,7 @@ const INGRESOS = {
   "Caterpillar 320GC": "2026-12-02",
   "Caterpillar 140K": "2026-12-18",
   "Doosan DX140LCA": "2026-12-18",
+  "Caterpillar 320D": "2026-12-22",
 };
 // Equipos vendidos: nombre del equipo y fecha de venta. Siguen en el catálogo con el sello "Equipo vendido", al final de la lista,
 // sin precio y fuera de destacados, cinta y "Nuevo ingreso". Se marcan desde el control privado (estado "Vendido").
