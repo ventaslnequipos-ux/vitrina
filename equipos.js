@@ -108,11 +108,11 @@ const EQUIPOS = [
     specs: [["Estado", "100 % operativo"], ["Mantenimientos", "Al día"], ["Hoja de vida", "Al día"], ["Rodaje", "Llantas"]] },
   { lote: "56", img: "img/l56-4117cd2b.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Caterpillar 320GC", anio: 2019, uso: "12.000 h", precio: 500000000, fotos: ["img/l56-381ffaeb.jpg", "img/l56-8b788116.jpg", "img/l56-2d6c9538.jpg", "img/l56-050d9aec.jpg", "img/l56-83835a7b.jpg", "img/l56-64565ad7.jpg"],
     specs: [["Tren de rodaje", "Nuevo"], ["Estado", "Totalmente ajustada, cero fugas"], ["Cabina", "Cerrada"], ["Fabricación", "Brasil"]] },
-  { lote: "57", img: "img/l57-7ee3d523.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 140K", anio: 2015, uso: "12.000 h", precio: 650000000, fotos: ["img/l57-4199e329.jpg", "img/l57-46e389eb.jpg"],
+  { lote: "57", img: "img/l57-c667244d.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 140K", anio: 2015, uso: "12.000 h", precio: 650000000, fotos: ["img/l57-226dd859.jpg", "img/l57-0a3e9b10.jpg"],
     specs: [["Estado", "Perfecto estado mecánico y físico"], ["Cabina", "Cerrada"], ["Ripper trasero", "Sí"], ["Eje trasero", "Tándem"]] },
-  { lote: "58", img: "img/l58-be91114d.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Doosan DX140LCA", anio: 2022, uso: "8.000 h", precio: 450000000, fotos: ["img/l58-f30ce9a2.jpg", "img/l58-442148f7.jpg"],
+  { lote: "58", img: "img/l58-43b23b37.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Doosan DX140LCA", anio: 2022, uso: "8.000 h", precio: 450000000, fotos: ["img/l58-6b8a468c.jpg", "img/l58-6f6bd90d.jpg"],
     specs: [["Sistema", "Mecánico, nada electrónico"], ["Cabina", "Cerrada"]] },
-  { lote: "59", img: "img/l59-34894850.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Caterpillar 320D", anio: 2014, uso: "Construcción", precio: 450000000, fotos: ["img/l59-6abb4192.jpg", "img/l59-a546e860.jpg", "img/l59-cf972020.jpg", "img/l59-4976713e.jpg", "img/l59-1b301c3e.jpg", "img/l59-9899b51f.jpg"],
+  { lote: "59", img: "img/l59-99f0acd5.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Caterpillar 320D", anio: 2014, uso: "Construcción", precio: 420000000, fotos: ["img/l59-234f2384.jpg", "img/l59-7eaed447.jpg", "img/l59-01432b73.jpg", "img/l59-cd79d865.jpg", "img/l59-fea76983.jpg", "img/l59-2d1ebb9b.jpg"],
     specs: [["Cabina", "Cerrada"], ["Horómetro", "23.047 h"]] },
 ];
 // Fecha de ingreso al catálogo: la etiqueta "Nuevo ingreso" se muestra 15 días y luego se quita sola.
@@ -169,7 +169,7 @@ const VENDIDOS = {
 // Equipos reservados: lote y fecha hasta la que se guardan (estado "Reservado" en el control). Pasada la fecha, la página los muestra disponibles.
 const RESERVADOS = {};
 // Precio anterior de los equipos que bajaron de precio (se muestra tachado 30 días). Lo calcula publicar.py.
-const PRECIO_ANTES = {};
+const PRECIO_ANTES = {"59": {"antes": 450000000, "desde": "2026-12-22"}};
 // Combos: varios lotes juntos con precio especial. Se arman en el control privado (campo combo).
 const COMBOS = [{"id": "combo-03-04", "nombre": "Combo motoniveladora + vibrocompactador", "lotes": ["03", "04"], "precio": 315000000}];
 // Carrusel de destacados: rota solo cada lunes (mínimo 3 o el 10 % del total). Si un equipo debe quedar fijo, poner su nombre aquí.
