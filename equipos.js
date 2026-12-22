@@ -112,8 +112,8 @@ const EQUIPOS = [
     specs: [["Estado", "Perfecto estado mecánico y físico"], ["Cabina", "Cerrada"], ["Ripper trasero", "Sí"], ["Eje trasero", "Tándem"]] },
   { lote: "58", img: "img/l58-be91114d.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Doosan DX140LCA", anio: 2022, uso: "8.000 h", precio: 450000000, fotos: ["img/l58-f30ce9a2.jpg", "img/l58-442148f7.jpg"],
     specs: [["Sistema", "Mecánico, nada electrónico"], ["Cabina", "Cerrada"]] },
-  { lote: "59", img: "img/l59-34894850.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Caterpillar 320D", anio: 2014, uso: "23.047 h", precio: 450000000, fotos: ["img/l59-6abb4192.jpg", "img/l59-a546e860.jpg", "img/l59-cf972020.jpg", "img/l59-4976713e.jpg", "img/l59-1b301c3e.jpg", "img/l59-9899b51f.jpg"],
-    specs: [["Cabina", "Cerrada"], ["Horómetro", "23.047 h (foto en la galería)"]] },
+  { lote: "59", img: "img/l59-34894850.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Caterpillar 320D", anio: 2014, uso: "Construcción", precio: 450000000, fotos: ["img/l59-6abb4192.jpg", "img/l59-a546e860.jpg", "img/l59-cf972020.jpg", "img/l59-4976713e.jpg", "img/l59-1b301c3e.jpg", "img/l59-9899b51f.jpg"],
+    specs: [["Cabina", "Cerrada"], ["Horómetro", "23.047 h"]] },
 ];
 // Fecha de ingreso al catálogo: la etiqueta "Nuevo ingreso" se muestra 15 días y luego se quita sola.
 const INGRESOS = {
