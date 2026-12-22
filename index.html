@@ -548,6 +548,18 @@ dialog.ficha-dlg[open] { animation: aparece .3s cubic-bezier(.2,.8,.2,1); }
 .ficha-dlg .nav-ficha { display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px 14px; border-top: 1px solid var(--linea); }
 .ficha-dlg .nav-ficha button { min-height: 40px; padding: 6px 14px; background: transparent; border: 1px solid var(--linea); color: var(--hueso); cursor: pointer; font: inherit; font-weight: 700; }
 .ficha-dlg .nav-ficha button:hover { border-color: var(--ama); color: var(--ama); }
+/* Ficha en celular (22 dic 2026): ocupa toda la pantalla, la foto usa todo el ancho, se cambia deslizando y muestra el contador */
+.ficha-dlg .contador{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(13,13,13,.78);color:var(--hueso);border:1px solid rgba(236,232,222,.25);font:600 12px var(--mono);letter-spacing:.08em;padding:4px 9px;pointer-events:none}
+@media (max-width:760px){
+  dialog.ficha-dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-top:2px solid var(--ama)}
+  .ficha-dlg .cerrar-ficha{float:none;display:block;position:sticky;top:0;margin:8px 8px -48px auto;background:rgba(0,0,0,.72)}
+  .ficha-dlg .lote{border:0}
+  .ficha-dlg .foto{aspect-ratio:4/3;touch-action:pan-y}
+  .ficha-dlg .galeria{padding:8px 10px 10px}
+  .ficha-dlg .miniaturas button{width:76px;height:57px}
+  .ficha-dlg .info{padding:16px 16px 18px}
+}
+
 
 /* Pie */
 footer { background: var(--negro); }
@@ -2433,6 +2445,30 @@ function prepararHistoria(e) {
 })();
 </script>
 
+<script>
+/* Ficha: contador de fotos y deslizar el dedo sobre la foto para pasar a la siguiente o la anterior */
+(function () {
+  const dlg = document.getElementById("ficha-dlg"), cuerpo = document.getElementById("ficha-cuerpo");
+  if (!dlg || !cuerpo) return;
+  const minis = () => [...cuerpo.querySelectorAll("[data-ver-foto]")];
+  const pintar = () => { const m = minis(), foto = cuerpo.querySelector(".foto"); if (!foto) return;
+    let c = foto.querySelector(".contador"); if (m.length < 2) { if (c) c.remove(); return; }
+    if (!c) { c = document.createElement("span"); c.className = "contador"; c.setAttribute("aria-hidden", "true"); foto.appendChild(c); }
+    c.textContent = `${Math.max(0, m.findIndex(b => b.getAttribute("aria-pressed") === "true")) + 1} / ${m.length}`; };
+  // en el celular la caja de la foto toma la forma de la foto (entre 4:5 vertical y 3:2 horizontal), para que las verticales no se vean chiquitas
+  const ajustar = () => { const foto = cuerpo.querySelector(".foto"), img = foto && foto.querySelector("img:not(.relleno)"); if (!img) return;
+    if (innerWidth > 760) { foto.style.aspectRatio = ""; return; }
+    if (img.naturalWidth && img.naturalHeight) foto.style.aspectRatio = String(Math.min(1.5, Math.max(0.8, img.naturalWidth / img.naturalHeight))); };
+  cuerpo.addEventListener("load", ev => { if (ev.target.tagName === "IMG" && ev.target.closest(".foto")) ajustar(); }, true);
+  new MutationObserver(() => setTimeout(() => { pintar(); ajustar(); }, 0)).observe(cuerpo, { childList: true });
+  cuerpo.addEventListener("click", ev => { if (ev.target.closest("[data-ver-foto]")) setTimeout(() => { pintar(); ajustar(); }, 0); });
+  const ir = d => { const m = minis(); if (m.length < 2) return; const i = m.findIndex(b => b.getAttribute("aria-pressed") === "true"); const b = m[(i + d + m.length) % m.length]; b.click(); b.scrollIntoView({ block: "nearest", inline: "center" }); };
+  let x0 = null, y0 = 0;
+  cuerpo.addEventListener("touchstart", ev => { if (!ev.target.closest(".foto")) { x0 = null; return; } x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+  cuerpo.addEventListener("touchend", ev => { if (x0 === null) return; const dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) ir(dx < 0 ? 1 : -1); }, { passive: true });
+})();
+</script>
 <script>
 (function () {
   try {
