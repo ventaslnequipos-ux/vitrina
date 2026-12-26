@@ -826,6 +826,15 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 .nv-cb .fts{display:grid;grid-template-columns:1fr 1fr;gap:4px;aspect-ratio:2/1}
 .nv-cb .fts img{width:100%;height:100%;object-fit:cover;display:block}
 .nv-cb .nv-pr{color:#1a1205}
+/* 26 dic 2026: promoción de combo por tiempo limitado */
+.promo-t{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font:500 14px var(--texto);color:var(--plata)}
+.promo-t b{color:var(--ama);font-weight:700}
+.promo-t time{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nv-cb .promo-t{background:#1a1205;color:#F4EBD8;padding:8px 10px}
+.promo-f{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:12px clamp(16px,4vw,40px);background:#17130B;border-bottom:1px solid rgba(210,155,50,.5);color:var(--hueso);text-decoration:none;font:500 15px var(--texto)}
+.promo-f b{color:var(--ama)}
+.promo-f time{font-weight:700;font-variant-numeric:tabular-nums}
+.promo-f i{margin-left:auto;font-style:normal;color:var(--ama);font-weight:700}
 .nv-cb .nv-pr s{color:#3a2a0a}
 .nv-cb .nv-btn{border-color:#1a1205;color:#1a1205;margin-top:auto}
 .nv-pts{display:flex;gap:6px;justify-content:center;margin-top:10px}
@@ -932,6 +941,7 @@ body.modo-aliado .nv-solo-nestor, body.modo-cliente .nv-solo-nestor{display:none
     <div class="nv-hierba"><svg width="34" height="18" viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 18 Q4 9 2 3M7 18 Q7 10 10 5M12 18 Q12 12 9 8"/></svg><i>Tu próxima máquina está en el patio amarillo.</i><hr></div>
   </div>
 </section>
+<a class="promo-f" id="promo-f" href="#patio" hidden></a>
 
 <section class="nv-sec alt"><div class="wrap">
   <div class="nv-tit"><div><h2>Recién llegados</h2><p>Los últimos equipos que entraron al patio.</p></div><div class="nv-fl"><button type="button" data-nvc="nv-cnuevos" data-d="-1" aria-label="Anterior">‹</button><button type="button" data-nvc="nv-cnuevos" data-d="1" aria-label="Siguiente">›</button><a class="vt" href="#patio">Ver todo ›</a></div></div>
@@ -1272,7 +1282,12 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const cop = n => n > 0 ? "$" + n.toLocaleString("es-CO").replace(/,/g, ".") : "A consultar";
 const VEND = typeof VENDIDOS !== "undefined" ? VENDIDOS : {};
 const esVendido = e => !!VEND[e.nombre];
-const COMB = typeof COMBOS !== "undefined" ? COMBOS : [];
+// Combos con fecha de cierre (campo «hasta»): muestran cuenta regresiva y al vencer salen solos de la página. Los que están en promoción van primero.
+const COMB = (typeof COMBOS !== "undefined" ? COMBOS : []).filter(c => !c.hasta || Date.parse(c.hasta) > Date.now()).sort((a, b) => (b.hasta ? 1 : 0) - (a.hasta ? 1 : 0));
+const finCombo = c => new Date(c.hasta).toLocaleDateString("es-CO", { day: "numeric", month: "long", timeZone: "America/Bogota" });
+const faltaTxt = c => { const s = Math.max(0, Math.floor((Date.parse(c.hasta) - Date.now()) / 1000)), d = Math.floor(s / 86400), p = n => String(n).padStart(2, "0"); return (d ? d + (d === 1 ? " día " : " días ") : "") + p(Math.floor(s % 86400 / 3600)) + ":" + p(Math.floor(s % 3600 / 60)) + ":" + p(s % 60); };
+const promoHTML = c => c.hasta ? `<div class="promo-t"><b>${esc(c.promo || "Oferta por tiempo limitado")}</b><span>Hasta el ${finCombo(c)} · faltan <time data-hasta="${esc(c.hasta)}" datetime="${esc(c.hasta)}">${faltaTxt(c)}</time></span></div>` : "";
+setInterval(() => { document.querySelectorAll("[data-hasta]").forEach(t => { if (Date.parse(t.dataset.hasta) <= Date.now()) { location.reload(); return; } t.textContent = faltaTxt({ hasta: t.dataset.hasta }); }); }, 1000);
 const ANTES = typeof PRECIO_ANTES !== "undefined" ? PRECIO_ANTES : {};
 const comboDe = e => !esVendido(e) && COMB.find(c => c.lotes.includes(e.lote));
 const bajo = e => !esVendido(e) && ANTES[e.lote] && ANTES[e.lote].antes > e.precio && e.precio > 0 ? ANTES[e.lote].antes : 0;
@@ -1312,7 +1327,7 @@ const msg = e => encodeURIComponent(`Hola Nestor, vi en Yellow Yard el lote ${e.
 function notaCombo(e) {
   const c = comboDe(e); if (!c) return "";
   const otros = c.lotes.filter(l => l !== e.lote).map(l => "lote " + l).join(" y ");
-  return `<div class="nota-combo"><span>Combo con el ${esc(otros)}: <b>${cop(c.precio)}</b> los ${c.lotes.length}</span><button type="button" data-ver-combo="${esc(c.id)}">Ver combo</button></div>`;
+  return `<div class="nota-combo"><span>Combo con el ${esc(otros)}: <b>${cop(c.precio)}</b> los ${c.lotes.length}${c.hasta ? ` · solo hasta el ${finCombo(c)}` : ""}</span><button type="button" data-ver-combo="${esc(c.id)}">Ver combo</button></div>`;
 }
 function lote(e, grande, sinId) {
   const ficha = [["Año", e.anio || "Por confirmar"], ["Uso", e.uso]].concat(e.specs);
@@ -1427,12 +1442,13 @@ pintarPrecio();
 // Combos: tarjeta con los equipos juntos, precio por separado tachado y lo que se ahorra
 function comboHTML(c) {
     const suma = c.eq.reduce((s, e) => s + e.precio, 0), ahorro = suma - c.precio;
-    const txt = encodeURIComponent(`Hola Nestor, vi en Yellow Yard el combo ${c.eq.map(e => "lote " + e.lote).join(" + ")}: ${c.eq.map(e => e.nombre).join(" + ")} por ${cop(c.precio)}.\nMe gustaría recibir información sobre las condiciones y cuándo podría verlos.\nQuedo atento, gracias.\n\n👉 ${URL_CAT}`);
+    const txt = encodeURIComponent(`Hola Nestor, vi en Yellow Yard el combo ${c.eq.map(e => "lote " + e.lote).join(" + ")}: ${c.eq.map(e => e.nombre).join(" + ")} por ${cop(c.precio)}${c.hasta ? " (oferta hasta el " + finCombo(c) + ")" : ""}.\nMe gustaría recibir información sobre las condiciones y cuándo podría verlos.\nQuedo atento, gracias.\n\n👉 ${URL_CAT}`);
     return `<article class="combo" aria-label="Combo ${esc(c.nombre || "")}">
       <div class="fotos">${c.eq.slice(0, 2).map(e => `<button type="button" data-ficha="${e.lote}" aria-label="Ver ficha de ${esc(e.nombre)}">${e.img ? `<img src="${esc(e.img)}?v=${VER}" alt="${esc(e.cat)} ${esc(e.nombre)}" loading="lazy">` : ""}<span>Lote ${e.lote}</span></button>`).join("")}<span class="mas" aria-hidden="true">+</span></div>
       <div class="datos">
         <div class="sup">Combo del patio · ${c.eq.map(e => "Lote " + e.lote).join(" + ")}</div>
         <h3>${esc(c.nombre || c.eq.map(e => e.cat).join(" + "))}</h3>
+        ${promoHTML(c)}
         <ul>${c.eq.map(e => `<li><b>${esc(e.nombre)}</b>${e.anio ? " · " + e.anio : ""}${e.uso ? " · " + esc(e.uso) : ""}</li>`).join("")}</ul>
         <div class="cifras"><div><div class="separado">Por separado <s>${cop(suma)}</s></div><div class="precio-combo">${cop(c.precio)}</div></div>${ahorro > 0 ? `<span class="ahorro">Ahorras ${cop(ahorro)}</span>` : ""}</div>
         <div class="botones"><a class="boton" href="${WA}${txt}" target="_blank" rel="noopener">${ICO_W}Consultar combo</a><button type="button" class="boton linea" data-ver-combo="${esc(c.id)}">Ver los ${c.eq.length} equipos</button><button type="button" class="boton linea compartir-combo" data-combo="${esc(c.id)}" aria-label="Compartir combo ${esc(c.nombre || "")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Compartir</button></div>
@@ -1974,7 +1990,7 @@ function prepararHistoria(e) {
   const dato = id => { const c = COMB.find(z => z.id === id); if (!c) return null; const eq = c.lotes.map(l => LOTES.find(e => e.lote === l)).filter(Boolean); return eq.length === c.lotes.length ? { ...c, eq, suma: eq.reduce((s, e) => s + e.precio, 0) } : null; };
   const titulo = c => c.nombre || c.eq.map(e => e.cat).join(" + ");
   const enlace = () => URL_CAT + (NEUTRA ? "a/" + qAliado() : "") + "#combos";
-  const texto = c => `🚜 *COMBO: ${c.eq.map(e => e.nombre).join(" + ")}*\n💰 Los ${c.eq.length} por ${cop(c.precio)}${c.suma > c.precio ? " (ahorras " + cop(c.suma - c.precio) + ")" : ""} · 📍 Barranquilla\n\n👉 Mira el combo y más máquinas en el patio amarillo:\n${enlace()}\n\n${PIE_TXT()}`;
+  const texto = c => `🚜 *COMBO: ${c.eq.map(e => e.nombre).join(" + ")}*\n💰 Los ${c.eq.length} por ${cop(c.precio)}${c.suma > c.precio ? " (ahorras " + cop(c.suma - c.precio) + ")" : ""} · 📍 Barranquilla${c.hasta ? "\n⏳ Oferta hasta el " + finCombo(c) : ""}\n\n👉 Mira el combo y más máquinas en el patio amarillo:\n${enlace()}\n\n${PIE_TXT()}`;
   async function imagen(c) {
     const W = 1080, H = 1350, FH = 640, lienzo = document.createElement("canvas"); lienzo.width = W; lienzo.height = H; const x = lienzo.getContext("2d");
     try { await Promise.all(['800 64px "Barlow Condensed"', '700 40px "Barlow"', '600 40px "Barlow"'].map(f => document.fonts.load(f))); } catch (err) {}
@@ -1991,7 +2007,7 @@ function prepararHistoria(e) {
     if (n > 1) { x.fillStyle = "#0E0E0E"; x.beginPath(); x.arc(W / 2, FH / 2, 40, 0, 6.2832); x.fill(); x.fillStyle = "#D29B32"; x.beginPath(); x.arc(W / 2, FH / 2, 32, 0, 6.2832); x.fill(); x.fillStyle = "#0E0E0E"; x.font = `800 40px ${AL}`; x.textAlign = "center"; x.fillText("+", W / 2, FH / 2 + 14); x.textAlign = "left"; }
     x.fillStyle = "#D29B32"; x.fillRect(0, FH, W, 8);
     let y = FH + 62;
-    x.fillStyle = "#D29B32"; x.font = `700 30px ${ZI}`; x.fillText("COMBO DEL PATIO · " + c.eq.map(e => "LOTE " + e.lote).join(" + "), 56, y);
+    x.fillStyle = "#D29B32"; x.font = `700 30px ${ZI}`; x.fillText((c.hasta ? "OFERTA HASTA EL " + finCombo(c).toUpperCase() + " · " : "COMBO DEL PATIO · ") + c.eq.map(e => "LOTE " + e.lote).join(" + "), 56, y);
     let fs = 64; x.font = `800 ${fs}px ${AL}`; let ls = lineas(x, titulo(c).toUpperCase(), W - 112);
     while (ls.length > 2 && fs > 40) { fs -= 6; x.font = `800 ${fs}px ${AL}`; ls = lineas(x, titulo(c).toUpperCase(), W - 112); }
     x.fillStyle = "#FFFFFF"; ls.slice(0, 2).forEach(l => { y += fs * 1.1; x.fillText(l, 56, y); });
@@ -2301,8 +2317,11 @@ function prepararHistoria(e) {
   const base = disp.filter(e => e.img && e.precio > 0 && !enNuevos.has(e.lote) && !enCombo.has(e.lote));
   for (let i = base.length - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); [base[i], base[j]] = [base[j], base[i]]; }
   const comboCard = c => { const suma = c.eq.reduce((s, e) => s + e.precio, 0);
-    const txt = encodeURIComponent(`Hola Nestor, vi en Yellow Yard el combo ${c.eq.map(e => "lote " + e.lote).join(" + ")}: ${c.eq.map(e => e.nombre).join(" + ")} por ${cop(c.precio)}.\nMe gustaría recibir información sobre las condiciones y cuándo podría verlos.\nQuedo atento, gracias.\n\n👉 ${URL_CAT}`);
-    return `<article class="nv-cb"><span class="k">Combo · ${c.eq.map(e => "Lote " + e.lote).join(" + ")}</span><h3>${esc(c.nombre || c.eq.map(e => e.cat).join(" + "))}</h3><div class="fts">${c.eq.slice(0, 2).map(e => `<img src="${fotoUrl(e)}" alt="${esc(e.nombre)}" loading="lazy">`).join("")}</div><div>${c.eq.map(e => esc(e.nombre)).join(" + ")}</div><div class="nv-pr">${suma > c.precio ? `<s>${cop(suma)}</s>` : ""}${cop(c.precio)}</div><a class="nv-btn" href="${WA}${txt}" target="_blank" rel="noopener">Preguntar por el combo</a></article>`; };
+    const txt = encodeURIComponent(`Hola Nestor, vi en Yellow Yard el combo ${c.eq.map(e => "lote " + e.lote).join(" + ")}: ${c.eq.map(e => e.nombre).join(" + ")} por ${cop(c.precio)}${c.hasta ? " (oferta hasta el " + finCombo(c) + ")" : ""}.\nMe gustaría recibir información sobre las condiciones y cuándo podría verlos.\nQuedo atento, gracias.\n\n👉 ${URL_CAT}`);
+    return `<article class="nv-cb"><span class="k">Combo · ${c.eq.map(e => "Lote " + e.lote).join(" + ")}</span><h3>${esc(c.nombre || c.eq.map(e => e.cat).join(" + "))}</h3>${promoHTML(c)}<div class="fts">${c.eq.slice(0, 2).map(e => `<img src="${fotoUrl(e)}" alt="${esc(e.nombre)}" loading="lazy">`).join("")}</div><div>${c.eq.map(e => esc(e.nombre)).join(" + ")}</div><div class="nv-pr">${suma > c.precio ? `<s>${cop(suma)}</s>` : ""}${cop(c.precio)}</div><a class="nv-btn" href="${WA}${txt}" target="_blank" rel="noopener">Preguntar por el combo</a></article>`; };
+  // franja de la promoción vigente, debajo de la portada
+  const pr = combos.find(c => c.hasta), pf = $("promo-f");
+  if (pr && pf) { const suma = pr.eq.reduce((t, e) => t + e.precio, 0); pf.dataset.verCombo = pr.id; pf.innerHTML = `<b>${esc(pr.promo || "Oferta")}</b><span>${esc(pr.nombre)} por ${cop(pr.precio)}${suma > pr.precio ? ", ahorras " + cop(suma - pr.precio) : ""}</span><span>Faltan <time data-hasta="${esc(pr.hasta)}">${faltaTxt(pr)}</time></span><i>Ver combo ›</i>`; pf.hidden = false; }
   $("nv-cdest").innerHTML = combos.map(comboCard).join("") + base.slice(0, 10).map(e => placa(e, esReservado(e) ? "Reservado" : "Destacado")).join("");
 
   // movimiento automático cada 6 s, pausa al tocar o pasar el mouse
@@ -2375,6 +2394,8 @@ function prepararHistoria(e) {
     Object.entries(VISTAS).forEach(([n, el]) => { if (el) el.hidden = n !== v; });
     // «Ver todo el patio» siempre abre con todos los equipos y sin filtros (al entrar y al recargar); un tipo de equipo tocado en la portada sí se conserva
     if (v === "patio" && v !== antes && location.hash === "#patio") { if (!nvConservar) patioLimpio(); nvConservar = false; }
+    // el enlace #combos (compartido por WhatsApp y redes) abre directo en los combos
+    if (location.hash === "#combos" && COMBOS_VIVOS().length) { limpiar(); F.oferta = "combo"; pintar(); }
     if (v !== antes && v !== "inicio") scrollTo(0, 0);
     if (v === "inicio" && location.hash && location.hash !== "#inicio") { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView(), 30); }
     if (v === "inicio" && antes && antes !== "inicio" && (!location.hash || location.hash === "#inicio")) scrollTo(0, 0);

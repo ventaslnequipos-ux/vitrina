@@ -114,10 +114,10 @@ const EQUIPOS = [
     specs: [["Sistema", "Mecánico, nada electrónico"], ["Cabina", "Cerrada"]] },
   { lote: "59", img: "img/l59-99f0acd5.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Caterpillar 320D", anio: 2014, uso: "Construcción", precio: 420000000, fotos: ["img/l59-234f2384.jpg", "img/l59-7eaed447.jpg", "img/l59-01432b73.jpg", "img/l59-cd79d865.jpg", "img/l59-fea76983.jpg", "img/l59-2d1ebb9b.jpg"],
     specs: [["Cabina", "Cerrada"], ["Horómetro", "23.047 h"]] },
-  { lote: "60", img: "img/l60-99301c9c.jpg", tipo: "Compactación", cat: "Vibrocompactador", nombre: "Dynapac CA250D", anio: 2012, uso: "5.600 h", precio: 0, fotos: ["img/l60-a57b9395.jpg", "img/l60-11487d80.jpg", "img/l60-e26c711e.jpg", "img/l60-0dc9073d.jpg", "img/l60-0ac48aca.jpg", "img/l60-bfe61562.jpg", "img/l60-b4c19822.jpg", "img/l60-5f8218ec.jpg"],
-    specs: [["Motor", "Cummins 3.9 turbo"], ["Potencia", "110 hp a 2.200 rpm"], ["Tambor", "Liso, 2,13 m de ancho"], ["Peso operativo", "10 a 11 t aprox."], ["Puesto", "Abierto con techo"], ["Estado", "Totalmente operativo"], ["Combo", "Se vende también junto con el lote 61"]] },
-  { lote: "61", img: "img/l61-2e12fcc7.jpg", tipo: "Compactación", cat: "Vibrocompactador", nombre: "Dynapac CA250 (2012)", anio: 2012, uso: "3.800 h", precio: 0, fotos: ["img/l61-e01629a1.jpg", "img/l61-f0238e01.jpg", "img/l61-150ffef0.jpg", "img/l61-f2e04d3b.jpg", "img/l61-87cac1fb.jpg", "img/l61-9d2e3c05.jpg"], videos: ["vid/l61-c7b94134.mp4", "vid/l61-2b418ae3.mp4"],
-    specs: [["Motor", "Cummins 4BT 3.9 turbo"], ["Potencia", "102 hp a 2.200 rpm"], ["Tambor", "Liso, 2,13 m de ancho"], ["Peso operativo", "10 a 11 t aprox."], ["Puesto", "Abierto con techo"], ["Estado", "Totalmente operativo"], ["Combo", "Se vende también junto con el lote 60"]] },
+  { lote: "60", img: "img/l60-99301c9c.jpg", tipo: "Compactación", cat: "Vibrocompactador", nombre: "Dynapac CA250D", anio: 2012, uso: "5.600 h", precio: 165000000, fotos: ["img/l60-a57b9395.jpg", "img/l60-11487d80.jpg", "img/l60-e26c711e.jpg", "img/l60-0dc9073d.jpg", "img/l60-0ac48aca.jpg", "img/l60-bfe61562.jpg", "img/l60-b4c19822.jpg", "img/l60-5f8218ec.jpg"],
+    specs: [["Motor", "Cummins 3.9 turbo"], ["Potencia", "110 hp a 2.200 rpm"], ["Tambor", "Liso, 2,13 m de ancho"], ["Peso operativo", "10 a 11 t aprox."], ["Puesto", "Abierto con techo"], ["Estado", "Totalmente operativo"]] },
+  { lote: "61", img: "img/l61-2e12fcc7.jpg", tipo: "Compactación", cat: "Vibrocompactador", nombre: "Dynapac CA250 (2012)", anio: 2012, uso: "3.800 h", precio: 179000000, fotos: ["img/l61-e01629a1.jpg", "img/l61-f0238e01.jpg", "img/l61-150ffef0.jpg", "img/l61-f2e04d3b.jpg", "img/l61-87cac1fb.jpg", "img/l61-9d2e3c05.jpg"], videos: ["vid/l61-c7b94134.mp4", "vid/l61-2b418ae3.mp4"],
+    specs: [["Motor", "Cummins 4BT 3.9 turbo"], ["Potencia", "102 hp a 2.200 rpm"], ["Tambor", "Liso, 2,13 m de ancho"], ["Peso operativo", "10 a 11 t aprox."], ["Puesto", "Abierto con techo"], ["Estado", "Totalmente operativo"]] },
 ];
 // Fecha de ingreso al catálogo: la etiqueta "Nuevo ingreso" se muestra 15 días y luego se quita sola.
 const INGRESOS = {
@@ -177,7 +177,7 @@ const RESERVADOS = {};
 // Precio anterior de los equipos que bajaron de precio (se muestra tachado 30 días). Lo calcula publicar.py.
 const PRECIO_ANTES = {"59": {"antes": 450000000, "desde": "2026-12-22"}};
 // Combos: varios lotes juntos con precio especial. Se arman en el control privado (campo combo).
-const COMBOS = [{"id": "combo-03-04", "nombre": "Combo motoniveladora + vibrocompactador", "lotes": ["03", "04"], "precio": 315000000}];
+const COMBOS = [{"id": "combo-03-04", "nombre": "Combo motoniveladora + vibrocompactador", "lotes": ["03", "04"], "precio": 315000000}, {"id": "combo-60-61", "nombre": "Dos vibrocompactadores Dynapac 2012", "lotes": ["60", "61"], "precio": 299000000, "hasta": "2026-12-31T23:59:59-05:00", "promo": "Oferta de cierre de año"}];
 // Carrusel de destacados: rota solo cada lunes (mínimo 3 o el 10 % del total). Si un equipo debe quedar fijo, poner su nombre aquí.
 const FIJOS = [];
 // Equipo destacado de la semana (cambiar el nombre para rotarlo).
