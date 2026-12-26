@@ -208,10 +208,9 @@ def generar(a):
         if len(lotes) > 1 and all(x in disponibles for x in lotes):
             fin = str(c.get("hasta") or "")
             if fin and datetime.datetime.fromisoformat(fin) <= datetime.datetime.now(datetime.timezone.utc):
-                informe["avisos"].append(f"Combo {cid}: la promoción venció el {fin[:10]} y ya no se publica.")
-                continue
+                informe["avisos"].append(f"Combo {cid}: la promoción venció el {fin[:10]}; la página lo muestra como combo normal.")
             combos.append({"id": cid, "nombre": c.get("nombre", ""), "lotes": lotes, "precio": num(c["precio"]),
-                           **({"hasta": fin, "promo": c.get("promo", "")} if fin else {})})
+                           **({"hasta": fin, "promo": c.get("promo", ""), "despues": num(c.get("despues")), "corto": c.get("corto", "")} if fin else {})})
         else:
             informe["avisos"].append(f"Combo {cid} no se publicó: algún lote no está disponible en la página.")
     informe["combos"] = [c["id"] for c in combos]
