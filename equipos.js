@@ -177,7 +177,7 @@ const RESERVADOS = {};
 // Precio anterior de los equipos que bajaron de precio (se muestra tachado 30 días). Lo calcula publicar.py.
 const PRECIO_ANTES = {"59": {"antes": 450000000, "desde": "2026-12-22"}};
 // Combos: varios lotes juntos con precio especial. Se arman en el control privado (campo combo).
-const COMBOS = [{"id": "combo-03-04", "nombre": "Combo motoniveladora + vibrocompactador", "lotes": ["03", "04"], "precio": 315000000}, {"id": "combo-60-61", "nombre": "Dos vibrocompactadores Dynapac 2012", "lotes": ["60", "61"], "precio": 299000000, "hasta": "2026-12-31T23:59:59-05:00", "promo": "Oferta de cierre de año"}];
+const COMBOS = [{"id": "combo-03-04", "nombre": "Combo motoniveladora + vibrocompactador", "lotes": ["03", "04"], "precio": 315000000}, {"id": "combo-60-61", "nombre": "Dos vibrocompactadores Dynapac 2012", "lotes": ["60", "61"], "precio": 299000000, "hasta": "2026-12-31T23:59:59-05:00", "promo": "Oferta de cierre de año", "despues": 0, "corto": "2 vibros Dynapac 2012"}];
 // Carrusel de destacados: rota solo cada lunes (mínimo 3 o el 10 % del total). Si un equipo debe quedar fijo, poner su nombre aquí.
 const FIJOS = [];
 // Equipo destacado de la semana (cambiar el nombre para rotarlo).

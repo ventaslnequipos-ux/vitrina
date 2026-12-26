@@ -831,10 +831,28 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 .promo-t b{color:var(--ama);font-weight:700}
 .promo-t time{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nv-cb .promo-t{background:#1a1205;color:#F4EBD8;padding:8px 10px}
-.promo-f{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:12px clamp(16px,4vw,40px);background:#17130B;border-bottom:1px solid rgba(210,155,50,.5);color:var(--hueso);text-decoration:none;font:500 15px var(--texto)}
-.promo-f b{color:var(--ama)}
-.promo-f time{font-weight:700;font-variant-numeric:tabular-nums}
-.promo-f i{margin-left:auto;font-style:normal;color:var(--ama);font-weight:700}
+.promo-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 18px;padding:10px 16px;background:var(--ama);color:#14100A;text-decoration:none;font:600 15px/1.3 var(--texto)}
+.promo-f[hidden],.promo-g[hidden]{display:none}
+.promo-f b{font-weight:700}
+.promo-f time,.promo-g time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.promo-f time{font-weight:700}
+@media(max-width:600px){.promo-f{font-size:14px;gap:2px 12px;justify-content:space-between}.promo-f b{flex-basis:100%}}
+.promo-f i{font-style:normal;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.chapa.combo.promo{background:var(--ama);color:#14100A}
+.promo-g{background:#17130B;border-block:2px solid var(--ama);padding:clamp(20px,4vw,48px) 0}
+.promo-g .wrap{display:grid;gap:20px clamp(24px,4vw,56px);align-items:center}
+.promo-g .ft{padding:0;border:0;background:none;cursor:pointer;display:block;width:100%}
+.promo-g .ft img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.promo-g .t{color:var(--ama);font:700 17px var(--texto)}
+.promo-g h2{margin:6px 0 0;font:800 clamp(32px,4.4vw,54px)/1 var(--rotulo);color:#fff}
+.promo-g p{margin:8px 0 0;font:500 17px/1.4 var(--texto);color:var(--hueso)}
+.promo-g .pz{font:800 clamp(46px,6vw,76px)/1 var(--rotulo);color:var(--ama)}
+.promo-g ul{margin:10px 0 0;padding:0;list-style:none;font:500 16px/1.5 var(--texto);color:var(--plata)}
+.promo-g .rj{margin-top:14px;font:800 clamp(24px,2.6vw,32px)/1.1 var(--rotulo);color:#fff}
+.promo-g .ac{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.promo-g .ac .nv-btn{flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.promo-g .ac svg{width:20px;height:20px}
+@media(min-width:900px){.promo-g .wrap{grid-template-columns:1.15fr 1fr}}
 .nv-cb .nv-pr s{color:#3a2a0a}
 .nv-cb .nv-btn{border-color:#1a1205;color:#1a1205;margin-top:auto}
 .nv-pts{display:flex;gap:6px;justify-content:center;margin-top:10px}
@@ -928,6 +946,7 @@ body.modo-aliado .nv-solo-nestor, body.modo-cliente .nv-solo-nestor{display:none
     <a class="nv-btn p nv-solo-nestor" href="#vender">Vende tu máquina</a>
   </nav>
 </div></header>
+<a class="promo-f" id="promo-f" href="#combos" hidden></a>
 <div class="hierba" hidden></div>
 
 <div id="inicio" class="nv-vista">
@@ -941,7 +960,7 @@ body.modo-aliado .nv-solo-nestor, body.modo-cliente .nv-solo-nestor{display:none
     <div class="nv-hierba"><svg width="34" height="18" viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 18 Q4 9 2 3M7 18 Q7 10 10 5M12 18 Q12 12 9 8"/></svg><i>Tu próxima máquina está en el patio amarillo.</i><hr></div>
   </div>
 </section>
-<a class="promo-f" id="promo-f" href="#patio" hidden></a>
+<section class="promo-g" id="promo-g" hidden></section>
 
 <section class="nv-sec alt"><div class="wrap">
   <div class="nv-tit"><div><h2>Recién llegados</h2><p>Los últimos equipos que entraron al patio.</p></div><div class="nv-fl"><button type="button" data-nvc="nv-cnuevos" data-d="-1" aria-label="Anterior">‹</button><button type="button" data-nvc="nv-cnuevos" data-d="1" aria-label="Siguiente">›</button><a class="vt" href="#patio">Ver todo ›</a></div></div>
@@ -1283,7 +1302,9 @@ const cop = n => n > 0 ? "$" + n.toLocaleString("es-CO").replace(/,/g, ".") : "A
 const VEND = typeof VENDIDOS !== "undefined" ? VENDIDOS : {};
 const esVendido = e => !!VEND[e.nombre];
 // Combos con fecha de cierre (campo «hasta»): muestran cuenta regresiva y al vencer salen solos de la página. Los que están en promoción van primero.
-const COMB = (typeof COMBOS !== "undefined" ? COMBOS : []).filter(c => !c.hasta || Date.parse(c.hasta) > Date.now()).sort((a, b) => (b.hasta ? 1 : 0) - (a.hasta ? 1 : 0));
+const COMB = (typeof COMBOS !== "undefined" ? COMBOS : []).map(c => c.hasta && Date.parse(c.hasta) <= Date.now() ? { ...c, hasta: "", promo: "", precio: c.despues || 0 } : c).sort((a, b) => (b.hasta ? 1 : 0) - (a.hasta ? 1 : 0));
+// al vencer la promoción el combo sigue en la página como combo normal: precio «despues» o, si no hay, «A consultar»
+const porC = c => c.precio > 0 ? " por " + cop(c.precio) : "";
 const finCombo = c => new Date(c.hasta).toLocaleDateString("es-CO", { day: "numeric", month: "long", timeZone: "America/Bogota" });
 const faltaTxt = c => { const s = Math.max(0, Math.floor((Date.parse(c.hasta) - Date.now()) / 1000)), d = Math.floor(s / 86400), p = n => String(n).padStart(2, "0"); return (d ? d + (d === 1 ? " día " : " días ") : "") + p(Math.floor(s % 86400 / 3600)) + ":" + p(Math.floor(s % 3600 / 60)) + ":" + p(s % 60); };
 const promoHTML = c => c.hasta ? `<div class="promo-t"><b>${esc(c.promo || "Oferta por tiempo limitado")}</b><span>Hasta el ${finCombo(c)} · faltan <time data-hasta="${esc(c.hasta)}" datetime="${esc(c.hasta)}">${faltaTxt(c)}</time></span></div>` : "";
@@ -1308,7 +1329,7 @@ const RESV = typeof RESERVADOS !== "undefined" ? RESERVADOS : {};
 const esReservado = e => !esVendido(e) && !!RESV[e.lote] && RESV[e.lote] >= new Date().toLocaleDateString("en-CA", { timeZone: "America/Bogota" });
 const hastaCorto = iso => new Date(iso + "T12:00:00").toLocaleDateString("es-CO", { day: "numeric", month: "short" }).replace(".", "");
 function chapas(e) {
-  const c = [esReservado(e) ? `<span class="chapa reserv">Reservado hasta ${hastaCorto(RESV[e.lote])}</span>` : "", esNuevo(e) ? '<span class="nuevo">Nuevo ingreso</span>' : "", bajo(e) ? '<span class="chapa baja">Bajó de precio</span>' : "", comboDe(e) ? '<span class="chapa combo">Combo</span>' : ""].filter(Boolean);
+  const c = [esReservado(e) ? `<span class="chapa reserv">Reservado hasta ${hastaCorto(RESV[e.lote])}</span>` : "", esNuevo(e) ? '<span class="nuevo">Nuevo ingreso</span>' : "", bajo(e) ? '<span class="chapa baja">Bajó de precio</span>' : "", comboDe(e) ? (comboDe(e).hasta ? `<span class="chapa combo promo">Combo en oferta</span>` : '<span class="chapa combo">Combo</span>') : ""].filter(Boolean);
   return c.length ? `<span class="chapas">${c.join("")}</span>` : "";
 }
 // Lotes con precio fijo: no reciben ofertas (sin botón «Hacer oferta») y muestran la marca «Precio fijo».
@@ -1441,8 +1462,8 @@ orden.addEventListener("change", pintar);
 pintarPrecio();
 // Combos: tarjeta con los equipos juntos, precio por separado tachado y lo que se ahorra
 function comboHTML(c) {
-    const suma = c.eq.reduce((s, e) => s + e.precio, 0), ahorro = suma - c.precio;
-    const txt = encodeURIComponent(`Hola Nestor, vi en Yellow Yard el combo ${c.eq.map(e => "lote " + e.lote).join(" + ")}: ${c.eq.map(e => e.nombre).join(" + ")} por ${cop(c.precio)}${c.hasta ? " (oferta hasta el " + finCombo(c) + ")" : ""}.\nMe gustaría recibir información sobre las condiciones y cuándo podría verlos.\nQuedo atento, gracias.\n\n👉 ${URL_CAT}`);
+    const suma = c.eq.reduce((s, e) => s + e.precio, 0), ahorro = c.precio > 0 ? suma - c.precio : 0;
+    const txt = encodeURIComponent(`Hola Nestor, vi en Yellow Yard el combo ${c.eq.map(e => "lote " + e.lote).join(" + ")}: ${c.eq.map(e => e.nombre).join(" + ")}${porC(c)}${c.hasta ? " (oferta hasta el " + finCombo(c) + ")" : ""}.\nMe gustaría recibir información sobre las condiciones y cuándo podría verlos.\nQuedo atento, gracias.\n\n👉 ${URL_CAT}`);
     return `<article class="combo" aria-label="Combo ${esc(c.nombre || "")}">
       <div class="fotos">${c.eq.slice(0, 2).map(e => `<button type="button" data-ficha="${e.lote}" aria-label="Ver ficha de ${esc(e.nombre)}">${e.img ? `<img src="${esc(e.img)}?v=${VER}" alt="${esc(e.cat)} ${esc(e.nombre)}" loading="lazy">` : ""}<span>Lote ${e.lote}</span></button>`).join("")}<span class="mas" aria-hidden="true">+</span></div>
       <div class="datos">
@@ -1450,14 +1471,14 @@ function comboHTML(c) {
         <h3>${esc(c.nombre || c.eq.map(e => e.cat).join(" + "))}</h3>
         ${promoHTML(c)}
         <ul>${c.eq.map(e => `<li><b>${esc(e.nombre)}</b>${e.anio ? " · " + e.anio : ""}${e.uso ? " · " + esc(e.uso) : ""}</li>`).join("")}</ul>
-        <div class="cifras"><div><div class="separado">Por separado <s>${cop(suma)}</s></div><div class="precio-combo">${cop(c.precio)}</div></div>${ahorro > 0 ? `<span class="ahorro">Ahorras ${cop(ahorro)}</span>` : ""}</div>
+        <div class="cifras"><div>${ahorro > 0 ? `<div class="separado">Por separado <s>${cop(suma)}</s></div>` : ""}<div class="precio-combo">${cop(c.precio)}</div></div>${ahorro > 0 ? `<span class="ahorro">Ahorras ${cop(ahorro)}</span>` : ""}</div>
         <div class="botones"><a class="boton" href="${WA}${txt}" target="_blank" rel="noopener">${ICO_W}Consultar combo</a><button type="button" class="boton linea" data-ver-combo="${esc(c.id)}">Ver los ${c.eq.length} equipos</button><button type="button" class="boton linea compartir-combo" data-combo="${esc(c.id)}" aria-label="Compartir combo ${esc(c.nombre || "")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Compartir</button></div>
       </div></article>`;
 }
 const COMBOS_VIVOS = () => COMB.map(c => ({ ...c, eq: c.lotes.map(l => LOTES.find(e => e.lote === l)).filter(e => e && !esVendido(e)) })).filter(c => c.eq.length === c.lotes.length && c.eq.length > 1);
 function pintarCombos() {
   const caja = document.getElementById("combos");
-  const ver = F.oferta === "combo" ? COMBOS_VIVOS() : [];
+  const ver = F.oferta === "combo" ? COMBOS_VIVOS() : COMBOS_VIVOS().filter(c => c.hasta && c.eq.every(pasa));
   caja.hidden = !ver.length;
   caja.innerHTML = ver.map(comboHTML).join("");
 }
@@ -1990,7 +2011,7 @@ function prepararHistoria(e) {
   const dato = id => { const c = COMB.find(z => z.id === id); if (!c) return null; const eq = c.lotes.map(l => LOTES.find(e => e.lote === l)).filter(Boolean); return eq.length === c.lotes.length ? { ...c, eq, suma: eq.reduce((s, e) => s + e.precio, 0) } : null; };
   const titulo = c => c.nombre || c.eq.map(e => e.cat).join(" + ");
   const enlace = () => URL_CAT + (NEUTRA ? "a/" + qAliado() : "") + "#combos";
-  const texto = c => `🚜 *COMBO: ${c.eq.map(e => e.nombre).join(" + ")}*\n💰 Los ${c.eq.length} por ${cop(c.precio)}${c.suma > c.precio ? " (ahorras " + cop(c.suma - c.precio) + ")" : ""} · 📍 Barranquilla${c.hasta ? "\n⏳ Oferta hasta el " + finCombo(c) : ""}\n\n👉 Mira el combo y más máquinas en el patio amarillo:\n${enlace()}\n\n${PIE_TXT()}`;
+  const texto = c => `🚜 *COMBO: ${c.eq.map(e => e.nombre).join(" + ")}*\n💰 Los ${c.eq.length}${porC(c)}${c.precio > 0 && c.suma > c.precio ? " (ahorras " + cop(c.suma - c.precio) + ")" : ""} · 📍 Barranquilla${c.hasta ? "\n⏳ Oferta hasta el " + finCombo(c) : ""}\n\n👉 Mira el combo y más máquinas en el patio amarillo:\n${enlace()}\n\n${PIE_TXT()}`;
   async function imagen(c) {
     const W = 1080, H = 1350, FH = 640, lienzo = document.createElement("canvas"); lienzo.width = W; lienzo.height = H; const x = lienzo.getContext("2d");
     try { await Promise.all(['800 64px "Barlow Condensed"', '700 40px "Barlow"', '600 40px "Barlow"'].map(f => document.fonts.load(f))); } catch (err) {}
@@ -2017,7 +2038,7 @@ function prepararHistoria(e) {
     const pr = cop(c.precio); x.font = `800 56px ${AL}`; const w2 = x.measureText(pr).width + 64;
     x.fillStyle = "#D29B32"; x.beginPath(); x.roundRect ? x.roundRect(56, y, w2, 86, 43) : x.rect(56, y, w2, 86); x.fill();
     x.fillStyle = "#0E0E0E"; x.fillText(pr, 88, y + 63);
-    if (c.suma > c.precio) {
+    if (c.precio > 0 && c.suma > c.precio) {
       x.fillStyle = "#BFC5CC"; x.font = `600 28px ${ZI}`; const s = "Por separado " + cop(c.suma), sx = 56 + w2 + 28, sy = y + 36; x.fillText(s, sx, sy); x.fillRect(sx + x.measureText("Por separado ").width, sy - 9, x.measureText(cop(c.suma)).width, 2);
       x.fillStyle = "#D29B32"; x.font = `700 30px ${ZI}`; x.fillText("Ahorras " + cop(c.suma - c.precio), sx, y + 74);
     }
@@ -2317,11 +2338,19 @@ function prepararHistoria(e) {
   const base = disp.filter(e => e.img && e.precio > 0 && !enNuevos.has(e.lote) && !enCombo.has(e.lote));
   for (let i = base.length - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); [base[i], base[j]] = [base[j], base[i]]; }
   const comboCard = c => { const suma = c.eq.reduce((s, e) => s + e.precio, 0);
-    const txt = encodeURIComponent(`Hola Nestor, vi en Yellow Yard el combo ${c.eq.map(e => "lote " + e.lote).join(" + ")}: ${c.eq.map(e => e.nombre).join(" + ")} por ${cop(c.precio)}${c.hasta ? " (oferta hasta el " + finCombo(c) + ")" : ""}.\nMe gustaría recibir información sobre las condiciones y cuándo podría verlos.\nQuedo atento, gracias.\n\n👉 ${URL_CAT}`);
-    return `<article class="nv-cb"><span class="k">Combo · ${c.eq.map(e => "Lote " + e.lote).join(" + ")}</span><h3>${esc(c.nombre || c.eq.map(e => e.cat).join(" + "))}</h3>${promoHTML(c)}<div class="fts">${c.eq.slice(0, 2).map(e => `<img src="${fotoUrl(e)}" alt="${esc(e.nombre)}" loading="lazy">`).join("")}</div><div>${c.eq.map(e => esc(e.nombre)).join(" + ")}</div><div class="nv-pr">${suma > c.precio ? `<s>${cop(suma)}</s>` : ""}${cop(c.precio)}</div><a class="nv-btn" href="${WA}${txt}" target="_blank" rel="noopener">Preguntar por el combo</a></article>`; };
+    const txt = encodeURIComponent(`Hola Nestor, vi en Yellow Yard el combo ${c.eq.map(e => "lote " + e.lote).join(" + ")}: ${c.eq.map(e => e.nombre).join(" + ")}${porC(c)}${c.hasta ? " (oferta hasta el " + finCombo(c) + ")" : ""}.\nMe gustaría recibir información sobre las condiciones y cuándo podría verlos.\nQuedo atento, gracias.\n\n👉 ${URL_CAT}`);
+    return `<article class="nv-cb"><span class="k">Combo · ${c.eq.map(e => "Lote " + e.lote).join(" + ")}</span><h3>${esc(c.nombre || c.eq.map(e => e.cat).join(" + "))}</h3>${promoHTML(c)}<div class="fts">${c.eq.slice(0, 2).map(e => `<img src="${fotoUrl(e)}" alt="${esc(e.nombre)}" loading="lazy">`).join("")}</div><div>${c.eq.map(e => esc(e.nombre)).join(" + ")}</div><div class="nv-pr">${c.precio > 0 && suma > c.precio ? `<s>${cop(suma)}</s>` : ""}${cop(c.precio)}</div><a class="nv-btn" href="${WA}${txt}" target="_blank" rel="noopener">Preguntar por el combo</a></article>`; };
   // franja de la promoción vigente, debajo de la portada
-  const pr = combos.find(c => c.hasta), pf = $("promo-f");
-  if (pr && pf) { const suma = pr.eq.reduce((t, e) => t + e.precio, 0); pf.dataset.verCombo = pr.id; pf.innerHTML = `<b>${esc(pr.promo || "Oferta")}</b><span>${esc(pr.nombre)} por ${cop(pr.precio)}${suma > pr.precio ? ", ahorras " + cop(suma - pr.precio) : ""}</span><span>Faltan <time data-hasta="${esc(pr.hasta)}">${faltaTxt(pr)}</time></span><i>Ver combo ›</i>`; pf.hidden = false; }
+  const pr = combos.find(c => c.hasta), pf = $("promo-f"), pg = $("promo-g");
+  if (pr && pf && pg) {
+    const suma = pr.eq.reduce((t, e) => t + e.precio, 0), ah = suma - pr.precio, reloj = `<time data-hasta="${esc(pr.hasta)}">${faltaTxt(pr)}</time>`;
+    const txt = encodeURIComponent(`Hola Nestor, me interesa la oferta de Yellow Yard: ${pr.nombre} (${pr.eq.map(e => "lote " + e.lote).join(" + ")}) por ${cop(pr.precio)}, hasta el ${finCombo(pr)}.\n¿Cuándo puedo ir a verlos y probarlos?\n\n👉 ${URL_CAT}#combos`);
+    pf.innerHTML = `<b>${esc(pr.corto || pr.nombre)} por ${cop(pr.precio)}</b><span>Faltan ${reloj}</span><i>Ver oferta ›</i>`; pf.hidden = false;
+    pg.innerHTML = `<div class="wrap"><button type="button" class="ft" data-ver-combo="${esc(pr.id)}" aria-label="Ver la oferta: ${esc(pr.nombre)}"><img src="img/${esc(pr.id)}.jpg?v=${VER}" alt="${esc(pr.nombre)}" onerror="this.onerror=null;this.src='${fotoUrl(pr.eq[0])}'"></button>
+      <div class="tx"><b class="t">${esc(pr.promo || "Oferta por tiempo limitado")}, hasta el ${finCombo(pr)}</b><h2>${esc(pr.nombre)}</h2><p class="pz">${cop(pr.precio)}</p>${ah > 0 ? `<p>Por separado <s>${cop(suma)}</s>. <strong>Ahorras ${cop(ah)}.</strong></p>` : ""}<ul>${pr.eq.map(e => `<li>Lote ${e.lote} · ${esc(e.nombre.replace(/ \(.*\)$/, ""))} · ${esc(e.uso)}</li>`).join("")}</ul>
+      <div class="rj">Faltan ${reloj}</div><div class="ac"><a class="nv-btn p" href="${WA}${txt}" target="_blank" rel="noopener">${ICO_W}Quiero el combo</a><button type="button" class="nv-btn" data-ver-combo="${esc(pr.id)}">Ver las dos máquinas</button></div></div></div>`;
+    pg.hidden = false;
+  }
   $("nv-cdest").innerHTML = combos.map(comboCard).join("") + base.slice(0, 10).map(e => placa(e, esReservado(e) ? "Reservado" : "Destacado")).join("");
 
   // movimiento automático cada 6 s, pausa al tocar o pasar el mouse
