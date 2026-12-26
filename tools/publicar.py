@@ -206,7 +206,12 @@ def generar(a):
     for cid, c in grupos.items():
         lotes = [str(num(x)).zfill(2) for x in c.get("lotes", [])]
         if len(lotes) > 1 and all(x in disponibles for x in lotes):
-            combos.append({"id": cid, "nombre": c.get("nombre", ""), "lotes": lotes, "precio": num(c["precio"])})
+            fin = str(c.get("hasta") or "")
+            if fin and datetime.datetime.fromisoformat(fin) <= datetime.datetime.now(datetime.timezone.utc):
+                informe["avisos"].append(f"Combo {cid}: la promoción venció el {fin[:10]} y ya no se publica.")
+                continue
+            combos.append({"id": cid, "nombre": c.get("nombre", ""), "lotes": lotes, "precio": num(c["precio"]),
+                           **({"hasta": fin, "promo": c.get("promo", "")} if fin else {})})
         else:
             informe["avisos"].append(f"Combo {cid} no se publicó: algún lote no está disponible en la página.")
     informe["combos"] = [c["id"] for c in combos]
