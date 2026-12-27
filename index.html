@@ -833,6 +833,15 @@ footer.con-video > .vfondo, footer.con-video > .vfondo.listo { opacity: .16; }
 .nv-cb .promo-t{background:#1a1205;color:#F4EBD8;padding:8px 10px}
 .promo-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 18px;padding:10px 16px;background:var(--ama);color:#14100A;text-decoration:none;font:600 15px/1.3 var(--texto)}
 .promo-f[hidden],.promo-g[hidden]{display:none}
+/* 27 dic 2026: la franja queda fija debajo del encabezado y destella */
+.promo-f{position:sticky;top:var(--enc,62px);z-index:39;overflow:hidden;isolation:isolate;box-shadow:0 4px 16px rgba(0,0,0,.55);animation:promo-luz 1.8s ease-in-out infinite}
+.promo-f::before{content:"";position:absolute;inset:0 auto 0 0;width:38%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,250,225,.95) 50%,transparent);transform:translateX(-110%);animation:promo-brillo 2.6s ease-in-out infinite}
+@keyframes promo-luz{50%{background-color:#FFC94A;box-shadow:0 4px 26px rgba(255,201,74,.75)}}
+@keyframes promo-brillo{0%{transform:translateX(-110%)}65%,100%{transform:translateX(290%)}}
+@media(prefers-reduced-motion:reduce){.promo-f,.promo-f::before{animation:none}}
+.con-promo .patio .lotes,.con-promo #combos,.con-promo #lista{scroll-margin-top:calc(var(--tope,120px) + 10px)}
+.con-promo .nv-fgrid aside{top:calc(var(--tope,120px) + 14px)}
+@media(min-width:900px){.con-promo .patio aside.panel-f{top:calc(var(--tope,120px) + 14px);max-height:calc(100vh - var(--tope,120px) - 28px)}}
 .promo-f b{font-weight:700}
 .promo-f time,.promo-g time{font-variant-numeric:tabular-nums;white-space:nowrap}
 .promo-f time{font-weight:700}
@@ -2346,6 +2355,10 @@ function prepararHistoria(e) {
     const suma = pr.eq.reduce((t, e) => t + e.precio, 0), ah = suma - pr.precio, reloj = `<time data-hasta="${esc(pr.hasta)}">${faltaTxt(pr)}</time>`;
     const txt = encodeURIComponent(`Hola Nestor, me interesa la oferta de Yellow Yard: ${pr.nombre} (${pr.eq.map(e => "lote " + e.lote).join(" + ")}) por ${cop(pr.precio)}, hasta el ${finCombo(pr)}.\n¿Cuándo puedo ir a verlos y probarlos?\n\n👉 ${URL_CAT}#combos`);
     pf.innerHTML = `<b>${esc(pr.corto || pr.nombre)} por ${cop(pr.precio)}</b><span>Faltan ${reloj}</span><i>Ver oferta ›</i>`; pf.hidden = false;
+    const enc = document.querySelector(".nv-hd"), raiz = document.documentElement;
+    const medir = () => { raiz.style.setProperty("--enc", Math.floor(enc.getBoundingClientRect().height) + "px"); raiz.style.setProperty("--tope", Math.round(enc.offsetHeight + pf.offsetHeight) + "px"); };
+    pf.addEventListener("click", ev => { if (location.hash === "#combos") { ev.preventDefault(); ruta(); } });
+    raiz.classList.add("con-promo"); medir(); addEventListener("resize", medir); if (document.fonts) document.fonts.ready.then(medir);
     pg.innerHTML = `<div class="wrap"><button type="button" class="ft" data-ver-combo="${esc(pr.id)}" aria-label="Ver la oferta: ${esc(pr.nombre)}"><img src="img/${esc(pr.id)}.jpg?v=${VER}" alt="${esc(pr.nombre)}" onerror="this.onerror=null;this.src='${fotoUrl(pr.eq[0])}'"></button>
       <div class="tx"><b class="t">${esc(pr.promo || "Oferta por tiempo limitado")}, hasta el ${finCombo(pr)}</b><h2>${esc(pr.nombre)}</h2><p class="pz">${cop(pr.precio)}</p>${ah > 0 ? `<p>Por separado <s>${cop(suma)}</s>. <strong>Ahorras ${cop(ah)}.</strong></p>` : ""}<ul>${pr.eq.map(e => `<li>Lote ${e.lote} · ${esc(e.nombre.replace(/ \(.*\)$/, ""))} · ${esc(e.uso)}</li>`).join("")}</ul>
       <div class="rj">Faltan ${reloj}</div><div class="ac"><a class="nv-btn p" href="${WA}${txt}" target="_blank" rel="noopener">${ICO_W}Quiero el combo</a><button type="button" class="nv-btn" data-ver-combo="${esc(pr.id)}">Ver las dos máquinas</button></div></div></div>`;
@@ -2424,7 +2437,7 @@ function prepararHistoria(e) {
     // «Ver todo el patio» siempre abre con todos los equipos y sin filtros (al entrar y al recargar); un tipo de equipo tocado en la portada sí se conserva
     if (v === "patio" && v !== antes && location.hash === "#patio") { if (!nvConservar) patioLimpio(); nvConservar = false; }
     // el enlace #combos (compartido por WhatsApp y redes) abre directo en los combos
-    if (location.hash === "#combos" && COMBOS_VIVOS().length) { limpiar(); F.oferta = "combo"; pintar(); }
+    if (location.hash === "#combos" && COMBOS_VIVOS().length) { limpiar(); F.oferta = "combo"; pintar(); setTimeout(() => $("combos").scrollIntoView({ block: "start" }), 60); }
     if (v !== antes && v !== "inicio") scrollTo(0, 0);
     if (v === "inicio" && location.hash && location.hash !== "#inicio") { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView(), 30); }
     if (v === "inicio" && antes && antes !== "inicio" && (!location.hash || location.hash === "#inicio")) scrollTo(0, 0);
