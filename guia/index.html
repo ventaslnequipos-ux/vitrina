@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo comprar máquina usada</title>
+<meta name="claude:search" content="Guía interactiva paso a paso para comprar maquinaria pesada usada en Colombia: elegir el equipo según el trabajo, presupuesto, qué pedir antes de ir, inspección, prueba en frío, documentos, negociación, traspaso y entrega. Tiene un selector de máquina, listas para marcar con barra de avance y botón para enviar la lista por WhatsApp. Estilo negro con ocre.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--neg:#0d0d0c;--neg2:#171614;--lin:#2e2b26;--ocre:#D29B32;--tx:#f2efe8;--tx2:#b9b4a9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--neg);color:var(--tx);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+.w{max-width:900px;margin:0 auto;padding:0 16px}
+button,select{font:600 16px Barlow,sans-serif}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--ocre);color:#14110a;padding:28px 0 22px}
+header small{font-weight:600}
+h1{font-size:clamp(36px,7vw,56px);margin:6px 0 8px}
+header p{margin:0;font-weight:500;max-width:60ch}
+.bar{position:sticky;top:0;z-index:2;background:#14130f;border-bottom:1px solid var(--lin);padding:10px 0}
+.bar .w{display:flex;align-items:center;gap:14px}
+.bar .t{flex:1;height:10px;background:#2a2722;border-radius:5px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;background:var(--ocre);transition:width .3s}
+.bar b{font:800 20px "Barlow Condensed",Impact,sans-serif;color:var(--ocre);white-space:nowrap}
+</style>
+<header><div class="w"><small>YELLOW YARD by Nestor Sierra</small><h1>Cómo comprar maquinaria usada sin comprar un problema</h1><p>10 pasos, del «¿qué máquina necesito?» hasta el día que la recibes en tu obra o tu finca. Marca cada punto a medida que avanzas.</p></div></header>
+<div class="bar"><div class="w"><div class="t"><i id="pg"></i></div><b id="pc">0 de 0</b></div></div>
+
+<style>
+.sel{background:var(--neg2);border:1px solid var(--lin);padding:18px;margin:22px 0}
+.sel h2{font-size:28px;color:var(--ocre);margin-bottom:6px}
+.sel label{display:block;font-weight:600;margin:10px 0 6px}
+.sel select{width:100%;min-height:48px;background:#0d0d0c;color:var(--tx);border:1px solid var(--lin);padding:0 12px;font-size:16px}
+.sel .r{margin-top:12px;border-left:4px solid var(--ocre);padding:8px 12px;background:#211c12;min-height:48px}
+.sel .r b{font:800 22px "Barlow Condensed",Impact,sans-serif;display:block}
+</style>
+<main class="w">
+<section class="sel" aria-labelledby="st">
+<h2 id="st">Paso 0 · ¿Qué máquina necesitas?</h2>
+<label for="tr">¿Qué vas a hacer?</label>
+<select id="tr"></select>
+<div class="r" id="rec" aria-live="polite"></div>
+</section>
+
+<style>
+details{border:1px solid var(--lin);background:var(--neg2);margin:0 0 10px}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:14px;align-items:center;min-height:64px}
+summary::-webkit-details-marker{display:none}
+summary .n{font:800 34px/1 "Barlow Condensed",Impact,sans-serif;color:var(--ocre);width:44px;flex:none}
+summary h3{font-size:24px;flex:1}
+summary .c{font-size:14px;color:var(--tx2);white-space:nowrap}
+details[open] summary{border-bottom:1px solid var(--lin)}
+.b{padding:12px 16px 16px}
+.b p{margin:0 0 10px}
+.b label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;border-top:1px dashed #2a2722}
+.b input{width:22px;height:22px;flex:none;accent-color:var(--ocre);margin:2px 0 0}
+.b label:has(input:checked) span{color:var(--tx2);text-decoration:line-through}
+.tip{margin-top:10px;font-size:15px;background:#211c12;padding:8px 12px;border-left:4px solid var(--ocre)}
+.done summary .c{color:var(--ocre);font-weight:600}
+</style>
+<div id="pasos"></div>
+
+<style>
+.fin{background:var(--ocre);color:#14110a;padding:22px;margin:22px 0 14px}
+.fin h2{font-size:32px;margin-bottom:6px}
+.fin a,.fin button{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;margin:8px 8px 0 0;background:#14110a;color:var(--ocre);text-decoration:none;border:0;cursor:pointer;font:600 16px Barlow,sans-serif}
+.fin button.s{background:transparent;color:#14110a;border:2px solid #14110a}
+.nota{color:var(--tx2);font-size:14px;margin:0 0 40px}
+</style>
+<section class="fin">
+<h2>¿Quieres que la revisemos contigo?</h2>
+<p style="margin:0">En Yellow Yard puedes ver y probar la máquina en el patio antes de pagar. Mándanos tu lista y te ayudamos con lo que falte.</p>
+<a id="wa" href="https://wa.me/573017959540" target="_blank" rel="noopener">Enviar mi lista por WhatsApp</a>
+<button type="button" class="s" id="rs">Empezar de nuevo</button>
+<p style="margin:10px 0 0;font-weight:600">WhatsApp 301 795 9540 · Tu próxima máquina está en el patio amarillo.</p>
+</section>
+<p class="nota">Guía general de Yellow Yard. Los requisitos de documentos y traspaso dependen del organismo de tránsito: confírmalos con un tramitador o un abogado antes de cerrar.</p>
+</main>
+<script>
+{
+const T=[
+["Elige el trabajo…",""],
+["Zanjas largas o excavación todo el día en un mismo sitio","Excavadora sobre orugas|Rinde más y es más estable en un frente fijo."],
+["Obra que cambia de sitio: excavar y cargar","Retroexcavadora cargadora|Se mueve por la vía, excava atrás y carga adelante."],
+["Espacios reducidos: patios, obra urbana, demolición","Minicargador o miniexcavadora|Entran donde no cabe nada y giran en su propio espacio."],
+["Cargar volquetas o mover material en patio","Cargador sobre llantas|Mueve mucho material por viaje."],
+["Arreglar o perfilar una vía o un camino de finca","Motoniveladora + vibrocompactador|Perfila y compacta cada capa. Suma volquetas para el material."],
+["Mover tierra, limpiar lotes o abrir caminos","Bulldozer|Oruga ancha (LGP) si el terreno es blando o húmedo; normal si es firme."],
+["Compactar base, arena o recebo","Vibrocompactador de tambor liso|Deja la superficie pareja en material granular."],
+["Compactar arcilla o tierra que se pega","Vibrocompactador pata de cabra|Amasa el material por capas."],
+["Transportar material o agua","Volqueta o camión con tanque|Sencilla o doble troque según el volumen que muevas."]];
+const P=[
+["Define bien el trabajo","Antes de ver máquinas, ten claro qué vas a hacer, dónde y cuánto.",["Qué trabajo vas a hacer y por cuánto tiempo","Tipo de terreno: firme, blando, húmedo, con roca","Cuánto material vas a mover al día","Si la máquina tiene que moverse entre obras"],"Usa el selector de arriba si dudas entre dos máquinas."],
+["Arma el presupuesto completo","El precio de la máquina no es todo lo que vas a pagar.",["Precio de la máquina","Transporte en cama baja hasta tu obra o finca","Trámite de traspaso","Alistamiento: filtros, aceites y repuestos de arranque","Un colchón para imprevistos"],""],
+["Compara al menos tres opciones","Mismo tipo de máquina, años y horas parecidos.",["Tres opciones del mismo tipo","Año, horas y estado de cada una anotados","Quién es el propietario de cada una"],"Un precio muy por debajo de los demás merece más preguntas, no menos."],
+["Pide información antes de ir","Ahorra viajes: pide esto por WhatsApp.",["Fotos de los cuatro lados, la cabina y el motor","Video del arranque en frío","Foto del horómetro encendido","Foto de la tarjeta de registro (matrícula MC)"],""],
+["Revísala en persona","Mira la máquina con calma, a la luz del día.",["Motor: fugas, ruidos y color del humo","Hidráulico: mangueras, cilindros y fugas","Rodaje o llantas: desgaste parejo","Pines y bujes: juego excesivo","Estructura: grietas o soldaduras recientes","Cabina y tablero: testigos encendidos"],"Si las horas no cuadran con el desgaste que ves, pregunta."],
+["Haz la prueba en frío y trabajando","Pide que la máquina esté apagada desde la noche anterior.",["Arranque en frío: cuánto le cuesta y el humo","Traslación adelante y atrás","Todas las funciones hidráulicas","Un rato trabajando de verdad"],"En Yellow Yard la prendemos delante de ti."],
+["Revisa los documentos","La maquinaria de construcción en Colombia va registrada en el RUNT.",["Tarjeta de registro con matrícula que empieza por MC","Que el vendedor sea el propietario que aparece registrado","Que no tenga embargos ni prendas","Factura o documento de importación, si aplica"],"Confírmalo con un tramitador o un abogado antes de pagar."],
+["Negocia y separa","Pon tu oferta por escrito.",["Oferta formal: valor, forma de pago y fecha de cierre","Qué incluye: implementos, repuestos, transporte","Separación: reserva o abono, con soporte por escrito"],"En Yellow Yard puedes reservar 48 horas sin costo o separar con abono, siempre con tu oferta formal."],
+["Cierra y haz el traspaso","El negocio queda bien cerrado cuando el traspaso queda hecho.",["Contrato de compraventa con firmas y huellas de las dos partes","Pago con soporte (nunca en efectivo sin recibo)","Traspaso ante el organismo de tránsito"],""],
+["Recibe la máquina","El último paso también se revisa.",["Transporte en cama baja coordinado","Revisa que llegue tal como la viste","Cambia filtros y aceites antes de ponerla a trabajar"],"¡Lista para trabajar!"]];
+const K="yy-guia-compra";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const tr=document.getElementById("tr"),rec=document.getElementById("rec");
+tr.innerHTML=T.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join("");
+const sr=()=>{const v=T[+tr.value][1];rec.innerHTML=v?`<b>${v.split("|")[0]}</b>${v.split("|")[1]}`:"Elige una opción y te digo qué máquina te sirve."};
+tr.value=s._t||0;sr();tr.addEventListener("change",()=>{s._t=tr.value;sv();sr()});
+const box=document.getElementById("pasos");
+box.innerHTML=P.map((p,i)=>`<details id="p${i}"${i===0?" open":""}><summary><span class="n">${i+1}</span><h3>${p[0]}</h3><span class="c" id="c${i}"></span></summary><div class="b"><p>${p[1]}</p>${p[2].map((x,j)=>`<label><input type="checkbox" id="k${i}_${j}"${s[i+"_"+j]?" checked":""}><span>${x}</span></label>`).join("")}${p[3]?`<div class="tip">${p[3]}</div>`:""}</div></details>`).join("");
+const tot=P.reduce((a,p)=>a+p[2].length,0);
+const up=()=>{let n=0;P.forEach((p,i)=>{const d=p[2].filter((x,j)=>s[i+"_"+j]).length;n+=d;document.getElementById("c"+i).textContent=d===p[2].length?"Listo":d+" de "+p[2].length;document.getElementById("p"+i).classList.toggle("done",d===p[2].length)});document.getElementById("pg").style.width=(n/tot*100)+"%";document.getElementById("pc").textContent=n+" de "+tot;
+const pend=P.flatMap((p,i)=>p[2].filter((x,j)=>!s[i+"_"+j]).length?[p[0]]:[]);const maq=T[+tr.value][1].split("|")[0];
+document.getElementById("wa").href="https://wa.me/573017959540?text="+encodeURIComponent("Hola, estoy usando la guía de Yellow Yard para comprar maquinaria usada."+(maq?" Busco: "+maq+".":"")+" Llevo "+n+" de "+tot+" puntos."+(pend.length?" Me falta: "+pend.slice(0,3).join(", ")+".":""))};
+box.addEventListener("change",e=>{const id=e.target.id.slice(1);s[id]=e.target.checked;sv();up()});
+document.getElementById("rs").addEventListener("click",()=>{s={};sv();box.querySelectorAll("input").forEach(x=>x.checked=false);tr.value=0;sr();up();scrollTo({top:0})});
+addEventListener("claude:export",e=>e.detail.setRows("#pasos",P.flatMap((p,i)=>p[2].map((x,j)=>({"Paso":(i+1)+". "+p[0],"Punto":x,"Marcado":s[i+"_"+j]?"Sí":"No"})))));
+up();
+}
+</script>
+</body>
+</html>
