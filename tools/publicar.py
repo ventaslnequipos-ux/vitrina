@@ -210,6 +210,7 @@ def generar(a):
             if fin and datetime.datetime.fromisoformat(fin) <= datetime.datetime.now(datetime.timezone.utc):
                 informe["avisos"].append(f"Combo {cid}: la promoción venció el {fin[:10]}; la página lo muestra como combo normal.")
             combos.append({"id": cid, "nombre": c.get("nombre", ""), "lotes": lotes, "precio": num(c["precio"]),
+                           **({"desde": str(c["desde"])} if c.get("desde") else {}),  # fecha desde la que sale en la página
                            **({"hasta": fin, "promo": c.get("promo", ""), "despues": num(c.get("despues")), "corto": c.get("corto", "")} if fin else {})})
         else:
             informe["avisos"].append(f"Combo {cid} no se publicó: algún lote no está disponible en la página.")
