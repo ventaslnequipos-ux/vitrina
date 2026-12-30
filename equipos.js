@@ -1,6 +1,6 @@
 // Generado desde el control privado de Yellow Yard (tools/publicar.py en la rama fuente). No editar a mano.
 const EQUIPOS = [
-  { lote: "01", img: "img/dieci2.jpg", tipo: "Elevación", cat: "Manipulador telescópico rotativo", nombre: "Dieci Pegasus 38.16", anio: 2018, uso: "6.000 h", precio: 200000000, fotos: ["img/l01-a33400a6.jpg", "img/l01-4b160bc6.jpg", "img/l01-0e4274c4.jpg"],
+  { lote: "01", img: "img/dieci2.jpg", tipo: "Elevación", cat: "Manipulador telescópico rotativo", nombre: "Dieci Pegasus 38.16", anio: 2018, uso: "6.000 h", precio: 200000000, fotos: ["img/l01-4b160bc6.jpg", "img/l01-0e4274c4.jpg", "img/l01-f866b429.jpg", "img/l01-af0dadc1.jpg"],
     specs: [["Capacidad máx.", "3.800 kg"], ["Altura de elevación", "15,7 m"], ["Giro de torreta", "400°"], ["Tracción", "4x4"]] },
   { lote: "02", img: "img/l02-4dc3fcaf.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 120G (2007)", anio: 2007, uso: "12.000 h", precio: 270000000, fotos: ["img/l02-09d50cee.jpg", "img/l02-180411f9.jpg", "img/l02-cca8b0f0.jpg"],
     specs: [["Motor", "Caterpillar 3304"], ["Potencia", "125 hp"], ["Peso operativo", "11.500 kg aprox."], ["Transmisión", "6 avance / 6 reversa"]] },
