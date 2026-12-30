@@ -2,11 +2,11 @@
 const EQUIPOS = [
   { lote: "01", img: "img/dieci2.jpg", tipo: "Elevación", cat: "Manipulador telescópico rotativo", nombre: "Dieci Pegasus 38.16", anio: 2018, uso: "6.000 h", precio: 200000000, fotos: ["img/l01-4b160bc6.jpg", "img/l01-0e4274c4.jpg", "img/l01-f866b429.jpg", "img/l01-af0dadc1.jpg"],
     specs: [["Capacidad máx.", "3.800 kg"], ["Altura de elevación", "15,7 m"], ["Giro de torreta", "400°"], ["Tracción", "4x4"]] },
-  { lote: "02", img: "img/l02-4dc3fcaf.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 120G (2007)", anio: 2007, uso: "12.000 h", precio: 270000000, fotos: ["img/l02-09d50cee.jpg", "img/l02-180411f9.jpg", "img/l02-cca8b0f0.jpg"],
+  { lote: "02", img: "img/l02-4dc3fcaf.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 120G (2007)", anio: 2007, uso: "12.000 h", precio: 269000000, fotos: ["img/l02-09d50cee.jpg", "img/l02-180411f9.jpg", "img/l02-cca8b0f0.jpg"],
     specs: [["Motor", "Caterpillar 3304"], ["Potencia", "125 hp"], ["Peso operativo", "11.500 kg aprox."], ["Transmisión", "6 avance / 6 reversa"]] },
-  { lote: "03", img: "img/mg140.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 12G (140G)", anio: 1989, uso: "30.000 h", precio: 220000000, fotos: ["img/l03-eb3ff0fc.jpg"],
+  { lote: "03", img: "img/mg140.jpg", tipo: "Motoniveladoras", cat: "Motoniveladora", nombre: "Caterpillar 12G (140G)", anio: 1989, uso: "30.000 h", precio: 215000000, fotos: ["img/l03-eb3ff0fc.jpg"],
     specs: [["Motor", "Caterpillar 3306"], ["Potencia", "135 hp"], ["Hoja", "12 pies (3,66 m)"], ["Eje trasero", "Tándem"]] },
-  { lote: "04", img: "img/cp433.jpg", tipo: "Compactación", cat: "Vibrocompactador", nombre: "Caterpillar CP-433C", anio: 2003, uso: "7.000 h", precio: 145000000, fotos: ["img/l04-c90c75d7.jpg", "img/l04-536b7250.jpg", "img/l04-d5f52ec9.jpg", "img/l04-e73ff6e9.jpg"],
+  { lote: "04", img: "img/cp433.jpg", tipo: "Compactación", cat: "Vibrocompactador", nombre: "Caterpillar CP-433C", anio: 2003, uso: "7.000 h", precio: 139000000, fotos: ["img/l04-c90c75d7.jpg", "img/l04-536b7250.jpg", "img/l04-d5f52ec9.jpg", "img/l04-e73ff6e9.jpg"],
     specs: [["Motor", "Caterpillar 3054T"], ["Potencia", "105 hp"], ["Peso operativo", "6.900 kg aprox."], ["Ancho de tambor", "1,68 m"]] },
   { lote: "05", img: "img/jcb.jpg", tipo: "Excavación", cat: "Retroexcavadora cargadora", nombre: "JCB 3CX", anio: 2020, uso: "7.000 h", precio: 280000000,
     specs: [["Configuración", "Pala + retro"], ["Cabina", "Cerrada"]] },
@@ -175,7 +175,7 @@ const VENDIDOS = {
 // Equipos reservados: lote y fecha hasta la que se guardan (estado "Reservado" en el control). Pasada la fecha, la página los muestra disponibles.
 const RESERVADOS = {};
 // Precio anterior de los equipos que bajaron de precio (se muestra tachado 30 días). Lo calcula publicar.py.
-const PRECIO_ANTES = {"59": {"antes": 450000000, "desde": "2026-12-22"}};
+const PRECIO_ANTES = {"02": {"antes": 270000000, "desde": "2026-12-29"}, "03": {"antes": 220000000, "desde": "2026-12-29"}, "04": {"antes": 145000000, "desde": "2026-12-29"}, "59": {"antes": 450000000, "desde": "2026-12-22"}};
 // Combos: varios lotes juntos con precio especial. Se arman en el control privado (campo combo).
 const COMBOS = [{"id": "combo-03-04", "nombre": "Combo motoniveladora + vibrocompactador", "lotes": ["03", "04"], "precio": 315000000}, {"id": "combo-60-61", "nombre": "Dos vibrocompactadores Dynapac 2012", "lotes": ["60", "61"], "precio": 299000000, "hasta": "2026-12-31T23:59:59-05:00", "promo": "Oferta de cierre de año", "despues": 0, "corto": "2 vibros Dynapac 2012"}];
 // Carrusel de destacados: rota solo cada lunes (mínimo 3 o el 10 % del total). Si un equipo debe quedar fijo, poner su nombre aquí.
