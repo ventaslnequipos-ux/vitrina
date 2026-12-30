@@ -14,7 +14,7 @@ const EQUIPOS = [
     specs: [["Motor", "Yanmar 3TNV88"], ["Peso operativo", "3.660 kg aprox."], ["Prof. de excavación", "3,0 m"], ["Giro de cola", "Cero"]] },
   { lote: "07", img: "img/hitachi.jpg", tipo: "Excavación", cat: "Excavadora sobre orugas", nombre: "Hitachi Zaxis 130LC", anio: 2013, uso: "12.000 h", precio: 290000000,
     specs: [["Peso operativo", "13 t aprox."], ["Prof. de excavación", "5,5 m aprox."], ["Cucharón", "0,5 m³ aprox."], ["Tren de rodaje", "Largo (LC)"]] },
-  { lote: "08", img: "img/ir_a.jpg", tipo: "Compactación", cat: "Vibrocompactador", nombre: "Ingersoll Rand SD100", anio: 2014, uso: "8.000 h", precio: 170000000,
+  { lote: "08", img: "img/ir_a.jpg", tipo: "Compactación", cat: "Vibrocompactador", nombre: "Ingersoll Rand SD100", anio: 2014, uso: "8.000 h", precio: 162000000,
     specs: [["Clase", "10 toneladas"], ["Ancho de tambor", "2,13 m"], ["Tambor", "Liso"], ["Protección", "Techo ROPS"]] },
   { lote: "09", img: "img/bomag2.jpg", tipo: "Compactación", cat: "Vibrocompactador", nombre: "Bomag", anio: 1988, uso: "Operativo", precio: 55000000,
     specs: [["Tambor", "Liso"], ["Protección", "Techo ROPS"]] },
@@ -175,9 +175,9 @@ const VENDIDOS = {
 // Equipos reservados: lote y fecha hasta la que se guardan (estado "Reservado" en el control). Pasada la fecha, la página los muestra disponibles.
 const RESERVADOS = {};
 // Precio anterior de los equipos que bajaron de precio (se muestra tachado 30 días). Lo calcula publicar.py.
-const PRECIO_ANTES = {"02": {"antes": 270000000, "desde": "2026-12-29"}, "03": {"antes": 220000000, "desde": "2026-12-29"}, "04": {"antes": 145000000, "desde": "2026-12-29"}, "59": {"antes": 450000000, "desde": "2026-12-22"}};
+const PRECIO_ANTES = {"02": {"antes": 270000000, "desde": "2026-12-29"}, "03": {"antes": 220000000, "desde": "2026-12-29"}, "04": {"antes": 145000000, "desde": "2026-12-29"}, "08": {"antes": 170000000, "desde": "2026-12-29"}, "59": {"antes": 450000000, "desde": "2026-12-22"}};
 // Combos: varios lotes juntos con precio especial. Se arman en el control privado (campo combo).
-const COMBOS = [{"id": "combo-03-04", "nombre": "Combo motoniveladora + vibrocompactador", "lotes": ["03", "04"], "precio": 315000000}, {"id": "combo-60-61", "nombre": "Dos vibrocompactadores Dynapac 2012", "lotes": ["60", "61"], "precio": 299000000, "hasta": "2026-12-31T23:59:59-05:00", "promo": "Oferta de cierre de año", "despues": 0, "corto": "2 vibros Dynapac 2012"}];
+const COMBOS = [{"id": "combo-03-04", "nombre": "Combo motoniveladora + vibrocompactador", "lotes": ["03", "04"], "precio": 299000000}, {"id": "combo-60-61", "nombre": "Dos vibrocompactadores Dynapac 2012", "lotes": ["60", "61"], "precio": 299000000, "hasta": "2026-12-31T23:59:59-05:00", "promo": "Oferta de cierre de año", "despues": 0, "corto": "2 vibros Dynapac 2012"}];
 // Carrusel de destacados: rota solo cada lunes (mínimo 3 o el 10 % del total). Si un equipo debe quedar fijo, poner su nombre aquí.
 const FIJOS = [];
 // Equipo destacado de la semana (cambiar el nombre para rotarlo).
